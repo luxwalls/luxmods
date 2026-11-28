@@ -23,7 +23,10 @@
 ::-webkit-scrollbar-track{background:#0a0a0c}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:8px}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;animation:pageIn .5s ease both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+body.fading{animation:pageOut .3s ease forwards}
+@keyframes pageOut{to{opacity:0}}
 #splash{position:fixed;inset:0;z-index:400;background:#000;display:grid;place-items:center;transition:opacity .9s ease;animation:splashAutoGone .9s ease 3.2s forwards}
 #splash.gone{opacity:0;pointer-events:none}
 @keyframes splashAutoGone{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -297,6 +300,14 @@ const state = { query:'', loader:'', cat:'all' };
 const $ = id => document.getElementById(id);
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ===== SMOOTH PAGE FADE (internal .html links fade out before navigating) ===== */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$=".html"]');
+  if (!a || a.target === '_blank') return;
+  e.preventDefault();
+  document.body.classList.add('fading');
+  setTimeout(() => { location.href = a.href; }, 300);
+});
 /* ===== AUDIO ENGINE (fully synthesized - no files, no copyright) ===== */
 let AC=null, ambGain=null, ambOn=false, ambBuilt=false, chirpT=null;
 function ensureAudio(){
