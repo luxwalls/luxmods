@@ -197,7 +197,7 @@ footer b{color:#fff;font-weight:600}
 <header class="hero" id="top">
   <div>
     <h1>LUX <em>MODS</em></h1>
-    <p>A curated Minecraft mod library — 200 mods in every category — plus live search across the whole Modrinth catalog. One search bar, everything.</p>
+    <p>A curated Minecraft mod library — up to 500 mods in every category — plus live search across the whole Modrinth catalog. One search bar, everything.</p>
     <div class="search-wrap">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="heroSearch" type="text" placeholder="Search my library + the catalog — try 'sodium', 'create', 'shaders'..." autocomplete="off">
@@ -220,8 +220,8 @@ footer b{color:#fff;font-weight:600}
 <section id="library">
   <div class="sec-head">
     <h2>MY LIBRARY</h2>
-    <p>Five categories × 200 mods — my hand-picked picks first, filled out live with the community's most-downloaded. Always current.</p>
-    <div class="live-dot"><i></i>200 per category · synced live from Modrinth · authors always credited</div>
+    <p>Five categories × up to 500 mods each — my hand-picked picks first, filled out live with the community's most-downloaded. Always current.</p>
+    <div class="live-dot"><i></i>up to 500 per category · synced live from Modrinth · authors always credited</div>
     <div class="chips" id="catChips"></div>
     <div class="lib-count" id="libCount"></div>
   </div>
@@ -564,7 +564,7 @@ document.addEventListener('click', e => {
   if(e.target.closest('.mod-card') || e.target.closest('.chip')) sfxTick();
 });
 /* ===== LIBRARY v3: PER_CAT mods per category (manifest picks + live Modrinth fill) ===== */
-const PER_CAT = 200; /* single growth knob — raise this to keep adding mods per category */
+const PER_CAT = 500; /* growth knob — each category pulls up to this many mods from Modrinth */
 const SITE_CATS = {
   fun:       ['magic','food','mobs','social'],
   tech:      ['technology','equipment','economy','transportation'],
@@ -607,7 +607,7 @@ async function fetchLiveCat(cat){
   if (state.loader) f.push(["categories:" + state.loader]);
   f.push(SITE_CATS[cat].map(c => "categories:" + c));
   const enc = encodeURIComponent(JSON.stringify(f));
-  const pages = Math.ceil(PER_CAT / 100); /* Modrinth caps each search at 100 */
+  const pages = Math.ceil(PER_CAT / 100); /* Modrinth caps each search page at 100 */
   const hits = [];
   for (let p = 0; p < pages; p++){
     const url = API + '/search?limit=100&offset=' + (p * 100) + '&index=downloads&facets=' + enc;
@@ -616,7 +616,7 @@ async function fetchLiveCat(cat){
       .then(d => d.hits || [])
       .catch(() => []);
     hits.push(...batch);
-    if (batch.length < 100) break; /* category ran dry */
+    if (batch.length < 100) break; /* category ran dry — no point paging further */
   }
   const mapped = hits.slice(0, PER_CAT).map(h => mapHit(h, cat));
   liveCache[key] = mapped;
