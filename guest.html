@@ -24,6 +24,19 @@ body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus J
 body.fading{animation:pageOut .3s ease forwards}
 @keyframes pageOut{to{opacity:0}}
 a{color:var(--mc)}
+#splash{position:fixed;inset:0;z-index:400;background:#000;display:grid;place-items:center;transition:opacity .9s ease;animation:splashAutoGone .9s ease 3.2s forwards}
+#splash.gone{opacity:0;pointer-events:none}
+@keyframes splashAutoGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+.splash-inner{text-align:center;padding:24px;max-width:92vw}
+.lux-word{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(30px,8.5vw,78px);color:#fff;letter-spacing:.1em;line-height:1.18;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;text-shadow:var(--glow-l)}
+.lux-word .wrd{display:inline-flex;white-space:nowrap}
+.lux-word span{display:inline-block;opacity:0;transform:translateY(26px);will-change:transform,opacity;animation:letterIn .55s cubic-bezier(.2,.7,.3,1) forwards}
+.lux-word .sp{width:.45em}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.splash-line{width:0;height:1px;background:#fff;margin:24px auto 0;box-shadow:var(--glow-s);animation:lineGrow .9s cubic-bezier(.6,0,.4,1) .5s forwards}
+@keyframes lineGrow{to{width:min(380px,64vw)}}
+.splash-credit{margin-top:24px;font-size:clamp(11px,2.4vw,15px);letter-spacing:.32em;color:#f2f2f5;opacity:0;text-transform:lowercase;animation:creditIn .8s ease .9s forwards}
+@keyframes creditIn{to{opacity:.8}}
 .back{position:fixed;top:18px;left:18px;z-index:50;color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--stroke);background:rgba(0,0,0,.35);backdrop-filter:blur(16px);transition:color .3s,border-color .3s}
 .back:hover{color:#fff;border-color:rgba(255,255,255,.3)}
 .wrap{max-width:760px;margin:0 auto;padding:110px 22px 80px}
@@ -54,6 +67,11 @@ footer a{color:var(--mc);text-decoration:none}
 </style>
 </head>
 <body>
+<div id="splash"><div class="splash-inner">
+  <div class="lux-word" id="splashWord"></div>
+  <div class="splash-line"></div>
+  <div class="splash-credit">free · no account · no login</div>
+</div></div>
 <a class="back" href="index.html">&larr; Lux Mods</a>
 <div class="wrap">
   <h1>GUEST <em>ARCADE</em></h1>
@@ -84,6 +102,19 @@ footer a{color:var(--mc);text-decoration:none}
 </div>
 <footer><b>LUX MODS</b> · guest arcade · powered by <a href="https://www.luanti.org" target="_blank" rel="noopener">Luanti</a> (free &amp; open source)</footer>
 <script>
+/* ===== INTRO SPLASH ===== */
+const splashWord = document.getElementById('splashWord');
+'GUEST ARCADE'.split(' ').forEach((w, wi) => {
+  const wrd = document.createElement('span'); wrd.className = 'wrd';
+  [...w].forEach((ch, i) => {
+    const s = document.createElement('span'); s.textContent = ch;
+    s.style.animationDelay = (wi * .45 + i * .05) + 's';
+    wrd.appendChild(s);
+  });
+  splashWord.appendChild(wrd);
+  if (wi === 0) { const sp = document.createElement('span'); sp.className = 'sp'; splashWord.appendChild(sp); }
+});
+setTimeout(() => document.getElementById('splash').classList.add('gone'), 2300);
 /* ===== SMOOTH PAGE FADE (internal .html links fade out before navigating) ===== */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href$=".html"]');
