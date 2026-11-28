@@ -43,7 +43,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;transition:color .3s,background .3s}
 .nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
-.nav-links a.play-link{color:var(--mc)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#030904;background:var(--mc);border:none;border-radius:12px;cursor:pointer;padding:11px 20px;text-decoration:none;box-shadow:var(--mc-glow);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(34,197,94,.65),0 0 60px rgba(34,197,94,.35)}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
@@ -125,6 +124,20 @@ footer b{color:#fff;font-weight:600}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
 
 .reveal.in{opacity:1;transform:none}
+#playSlide{position:fixed;right:0;bottom:120px;z-index:300;max-width:min(340px,calc(100vw - 20px));transform:translateX(calc(100% + 24px));transition:transform .7s cubic-bezier(.2,.8,.3,1);cursor:pointer;padding:16px 20px 16px 18px;border-radius:16px 0 0 16px;background:rgba(8,14,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-right:none;box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7)}
+#playSlide.in{transform:translateX(0)}
+#playSlide .ps-head{display:flex;align-items:center;gap:12px}
+#playSlide .ps-dot{width:10px;height:10px;border-radius:50%;background:var(--mc);box-shadow:var(--mc-glow);animation:pulse 1.6s infinite;flex:none}
+#playSlide .ps-title{font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
+#playSlide .ps-sub{font-size:11px;color:var(--dim);margin-top:2px;white-space:nowrap}
+#playSlide .ps-opts{display:none;margin-top:12px;flex-direction:column;gap:8px}
+#playSlide.open .ps-opts{display:flex}
+#playSlide .ps-opts a{display:block;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;border-radius:10px;padding:10px 14px;transition:transform .25s}
+#playSlide .ps-opts a:hover{transform:translateY(-1px)}
+#playSlide .ps-opts a.ps-main{color:#030904;background:var(--mc);box-shadow:var(--mc-glow)}
+#playSlide .ps-opts a.ps-alt{color:var(--mc);border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+#playSlide .ps-close{position:absolute;top:4px;right:8px;background:none;border:none;color:#7a8a7f;font-size:16px;cursor:pointer;padding:4px;line-height:1}
+#playSlide .ps-close:hover{color:#fff}
 #modNote{position:fixed;bottom:20px;left:20px;right:20px;margin-left:auto;z-index:250;max-width:380px;display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px 14px;border-radius:16px;background:rgba(8,14,10,.92);backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7);opacity:0;transform:translateY(120%);transition:transform .6s cubic-bezier(.2,.8,.3,1),opacity .6s}
 #modNote.show{opacity:1;transform:translateY(0)}
 #modNote.hide{opacity:0;transform:translateY(120%);pointer-events:none}
@@ -142,8 +155,9 @@ footer b{color:#fff;font-weight:600}
 @keyframes glitchFlash{0%{opacity:1}8%{opacity:.85}10%{opacity:1}20%{opacity:.7}22%{opacity:1}55%{opacity:1}70%{opacity:.9}100%{opacity:0}}
 @keyframes txtGlitch{0%{transform:translate(-50%,-50%) skewX(8deg)}30%{transform:translate(-52%,-50%) skewX(-6deg)}60%{transform:translate(-48%,-50%) skewX(4deg)}100%{transform:translate(-50%,-50%)}}
 @media(max-width:640px){
-  .nav-links a:not(.btn):not(.play-link){display:none}
+  .nav-links a:not(.btn){display:none}
   .stats{gap:14px 32px}
+  #playSlide{bottom:90px}
 }
 </style>
 </head>
@@ -156,7 +170,7 @@ footer b{color:#fff;font-weight:600}
 <nav>
   <div class="logo" id="logo">LUX<em>_MODS_</em></div>
   <div class="nav-links">
-    <a href="#library">Library</a><a href="#mods">Catalog</a><a href="#loaders">Loaders</a><a href="#how">How</a><a class="play-link" href="play.html">Play</a><a class="play-link" href="guest.html">Guest</a>
+    <a href="#library">Library</a><a href="#mods">Catalog</a><a href="#loaders">Loaders</a><a href="#how">How</a>
     <a class="btn" href="#cta">Upload</a>
   </div>
 </nav>
@@ -230,6 +244,20 @@ footer b{color:#fff;font-weight:600}
   </div>
 </section>
 <footer><b>LUX MODS</b> · curated library + live catalog · © 2026 Lux Walls</footer>
+<div id="playSlide" role="button" aria-label="Play Minecraft in browser — open options">
+  <button id="playSlideClose" aria-label="Dismiss">×</button>
+  <div class="ps-head">
+    <span class="ps-dot"></span>
+    <div>
+      <div class="ps-title">Play MC in browser</div>
+      <div class="ps-sub">Official server + free guest mode</div>
+    </div>
+  </div>
+  <div class="ps-opts">
+    <a class="ps-main" href="play.html">Official Server ↗</a>
+    <a class="ps-alt" href="guest.html">Guest — free, no account</a>
+  </div>
+</div>
 <div id="modNote" class="hide">
   <img id="noteImg" src="" alt="">
   <div class="nt"><div class="tag" id="noteTag">Synced</div><div class="t" id="noteTitle"></div><div class="s" id="noteSub"></div></div>
@@ -373,6 +401,46 @@ async function sfxDownload(){
     o2.start(t); o2.stop(t+.65);
   }catch(e){}
 }
+/* ===== PLAY SLIDE (side card + synthesized slide whoosh SFX) ===== */
+const playSlide = $('playSlide');
+let slideSfxPlayed = false;
+function slideSfx(){
+  try{
+    const ac = ensureAudio(); if(!ac || ac.state!=='running') return;
+    const t = ac.currentTime;
+    const src = ac.createBufferSource(); src.buffer = noiseBuffer(ac,false);
+    const f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
+    f.frequency.setValueAtTime(320, t);
+    f.frequency.exponentialRampToValueAtTime(2600, t+.3);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.14, t+.07);
+    g.gain.exponentialRampToValueAtTime(.0001, t+.36);
+    src.connect(f); f.connect(g); g.connect(ac.destination);
+    src.start(t); src.stop(t+.42);
+    slideSfxPlayed = true;
+  }catch(e){}
+}
+let slideDismissed = false;
+try{ slideDismissed = sessionStorage.getItem('playSlideDismissed') === '1'; }catch(e){}
+if (!slideDismissed) {
+  setTimeout(() => { playSlide.classList.add('in'); slideSfx(); }, 3400);
+}
+playSlide.addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  playSlide.classList.toggle('open');
+  sfxTick();
+});
+$('playSlideClose').addEventListener('click', e => {
+  e.stopPropagation();
+  playSlide.classList.remove('in','open');
+  try{ sessionStorage.setItem('playSlideDismissed','1'); }catch(err){}
+});
+document.addEventListener('pointerdown', function slideSfxOnFirstTap(){
+  if (slideSfxPlayed || !playSlide.classList.contains('in')) return;
+  const ac = ensureAudio();
+  if (ac) ac.resume().then(() => { if(!slideSfxPlayed) slideSfx(); }).catch(()=>{});
+}, { once:true });
 document.addEventListener('click', e => {
   if(e.target.closest('#soundBtn')) return;
   if(e.target.closest('.dl-btn')){ sfxDownload(); return; }
