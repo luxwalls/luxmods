@@ -40,6 +40,7 @@ body.fading{animation:pageOut .3s ease forwards}
 @keyframes lineGrow{to{width:min(380px,64vw)}}
 .splash-credit{margin-top:24px;font-size:clamp(11px,2.4vw,15px);letter-spacing:.32em;color:#f2f2f5;opacity:0;text-transform:lowercase;animation:creditIn .8s ease .9s forwards}
 @keyframes creditIn{to{opacity:.8}}
+.splash-founder{margin-top:12px;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(9px,2vw,12px);letter-spacing:.3em;color:var(--mc);text-transform:lowercase;opacity:0;animation:creditIn .8s ease 1.25s forwards;text-shadow:var(--mc-glow)}
 nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;gap:22px;padding:14px clamp(16px,4vw,42px);background:rgba(0,0,0,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--stroke)}
 .logo{font-family:'Cinzel',serif;font-weight:900;font-size:19px;letter-spacing:.14em;color:#fff;text-shadow:var(--glow-s);cursor:pointer;user-select:none;white-space:nowrap}
 .logo em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
@@ -184,6 +185,7 @@ footer b{color:#fff;font-weight:600}
   <div class="lux-word" id="splashWord"></div>
   <div class="splash-line"></div>
   <div class="splash-credit">minecraft mod hosting</div>
+  <div class="splash-founder">founder · farzan</div>
 </div></div>
 <nav>
   <div class="logo" id="logo">LUX <em>MODS</em></div>
