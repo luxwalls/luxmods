@@ -314,6 +314,34 @@ function ensureAudio(){
   if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
   return AC;
 }
+/* ===== DETERMINISTIC SFX QUEUE =====
+   Browsers block audio until the first tap (autoplay policy).
+   queueSfx(fn): plays immediately if audio is running; otherwise tries
+   to resume and plays the moment audio unlocks. If still blocked, the
+   sound is parked and played on the user's first tap — but only if it
+   is under 2s old, so nothing ever plays confusingly late. */
+let pendingSfx = null;
+function queueSfx(fn){
+  const ac = ensureAudio();
+  if (!ac) return;
+  if (ac.state === 'running') { fn(); return; }
+  const entry = { fn, t: performance.now() };
+  ac.resume().then(() => {
+    if (ac.state === 'running') fn();
+    else pendingSfx = entry;
+  }).catch(() => { pendingSfx = entry; });
+}
+document.addEventListener('pointerdown', () => {
+  const ac = ensureAudio();
+  if (!ac) return;
+  ac.resume().then(() => {
+    if (ac.state === 'running' && pendingSfx) {
+      const entry = pendingSfx;
+      pendingSfx = null;
+      if (performance.now() - entry.t < 2000) entry.fn();
+    }
+  }).catch(() => {});
+});
 function noiseBuffer(ac, brown){
   const len = ac.sampleRate * 3;
   const buf = ac.createBuffer(1, len, ac.sampleRate);
@@ -505,7 +533,7 @@ function morphToOre(){
   if (morphed) return;
   morphed = true;
   clearTimeout(morphT);
-  magicSfx();
+  queueSfx(magicSfx);
   const r = oreFab.getBoundingClientRect();
   spawnSparkles(r.left + r.width / 2, r.top + r.height / 2);
   playCard.classList.remove('in');
@@ -515,7 +543,7 @@ function morphToOre(){
 }
 setTimeout(() => {
   playCard.classList.add('in');
-  slideSfx();
+  queueSfx(slideSfx);
   morphT = setTimeout(morphToOre, 5000);
 }, 3400);
 playCard.addEventListener('pointerenter', morphToOre);
@@ -531,11 +559,6 @@ $('oreClose').addEventListener('click', e => {
 document.addEventListener('click', e => {
   if (!e.target.closest('#oreFab') && !e.target.closest('#oreMenu') && !e.target.closest('#playCard')) oreMenu.classList.remove('open');
 });
-document.addEventListener('pointerdown', function sfxOnFirstTap(){
-  if (morphed) return;
-  const ac = ensureAudio();
-  if (ac) ac.resume().then(() => { if(!morphed) slideSfx(); }).catch(()=>{});
-}, { once:true });
 document.addEventListener('click', e => {
   if(e.target.closest('#soundBtn')) return;
   if(e.target.closest('.dl-btn')){ sfxDownload(); return; }
