@@ -197,7 +197,7 @@ footer b{color:#fff;font-weight:600}
 <header class="hero" id="top">
   <div>
     <h1>LUX <em>MODS</em></h1>
-    <p>A curated Minecraft mod library — up to 500 mods in every category — plus live search across the whole Modrinth catalog. One search bar, everything.</p>
+    <p>A curated Minecraft mod library — up to 1,000 mods in every category — plus live search across the whole Modrinth catalog. One search bar, everything.</p>
     <div class="search-wrap">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="heroSearch" type="text" placeholder="Search my library + the catalog — try 'sodium', 'create', 'shaders'..." autocomplete="off">
@@ -220,8 +220,8 @@ footer b{color:#fff;font-weight:600}
 <section id="library">
   <div class="sec-head">
     <h2>MY LIBRARY</h2>
-    <p>Five categories × up to 500 mods each — my hand-picked picks first, filled out live with the community's most-downloaded. Always current.</p>
-    <div class="live-dot"><i></i>up to 500 per category · synced live from Modrinth · authors always credited</div>
+    <p>Five categories × up to 1,000 mods each — my hand-picked picks first, filled out live with the community's most-downloaded. Always current.</p>
+    <div class="live-dot"><i></i>up to 1,000 per category · synced live from Modrinth · authors always credited</div>
     <div class="chips" id="catChips"></div>
     <div class="lib-count" id="libCount"></div>
   </div>
@@ -564,7 +564,7 @@ document.addEventListener('click', e => {
   if(e.target.closest('.mod-card') || e.target.closest('.chip')) sfxTick();
 });
 /* ===== LIBRARY v3: PER_CAT mods per category (manifest picks + live Modrinth fill) ===== */
-const PER_CAT = 500; /* growth knob — each category pulls up to this many mods from Modrinth */
+const PER_CAT = 1000; /* growth knob — each category pulls up to this many mods from Modrinth */
 const SITE_CATS = {
   fun:       ['magic','food','mobs','social'],
   tech:      ['technology','equipment','economy','transportation'],
