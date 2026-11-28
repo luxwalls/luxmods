@@ -316,7 +316,7 @@ libGrid.addEventListener('click', e => {
   const btn = e.target.closest('.dl-btn');
   if (btn && !btn.disabled) downloadJar(btn);
 });
-fetch('mods.json').then(r => { if(!r.ok) throw new Error('no mods.json'); return r.json(); })
+fetch('mods.json?t=' + Date.now()).then(r => { if(!r.ok) throw new Error('no mods.json'); return r.json(); })
   .then(list => { LIB = Array.isArray(list) ? list : []; })
   .catch(() => { LIB = []; })
   .finally(() => { buildCatChips(); renderLibrary(); });
