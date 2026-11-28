@@ -104,7 +104,7 @@ section{padding:clamp(64px,10vw,110px) clamp(16px,4vw,42px);max-width:1200px;mar
 @keyframes skelPulse{0%,100%{opacity:.55}50%{opacity:1}}
 #gridMsg,#libMsg{text-align:center;color:var(--dim);font-size:14px;padding:40px 0;display:none}
 #gridMsg.error{color:var(--danger)}
-#loadMore{margin:36px auto 0;display:none}
+#loadMore,#libMore{margin:36px auto 0;display:none}
 .loader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .loader-card{background:var(--glass-solid);border:1px solid var(--stroke);border-radius:18px;padding:28px;text-align:center;transition:border-color .3s,transform .3s}
 .loader-card:hover{border-color:rgba(34,197,94,.45);transform:translateY(-4px)}
@@ -197,7 +197,7 @@ footer b{color:#fff;font-weight:600}
 <header class="hero" id="top">
   <div>
     <h1>LUX <em>MODS</em></h1>
-    <p>A curated Minecraft mod library by Lux Walls, plus live search across the whole Modrinth catalog. One search bar, everything.</p>
+    <p>A curated Minecraft mod library — 100 mods in every category — plus live search across the whole Modrinth catalog. One search bar, everything.</p>
     <div class="search-wrap">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="heroSearch" type="text" placeholder="Search my library + the catalog — try 'sodium', 'create', 'shaders'..." autocomplete="off">
@@ -220,13 +220,14 @@ footer b{color:#fff;font-weight:600}
 <section id="library">
   <div class="sec-head">
     <h2>MY LIBRARY</h2>
-    <p>Hand-picked, license-checked mods — curated &amp; shared by Lux Walls.</p>
-    <div class="live-dot"><i></i>Download always fetches the latest release · authors always credited</div>
+    <p>Five categories × 100 mods — my hand-picked picks first, filled out live with the community's most-downloaded. Always current.</p>
+    <div class="live-dot"><i></i>100 per category · synced live from Modrinth · authors always credited</div>
     <div class="chips" id="catChips"></div>
     <div class="lib-count" id="libCount"></div>
   </div>
   <div id="libGrid"></div>
   <div id="libMsg"></div>
+  <button class="btn" id="libMore">Show more</button>
 </section>
 <section id="mods">
   <div class="sec-head">
@@ -562,53 +563,136 @@ document.addEventListener('click', e => {
   if(e.target.closest('.dl-btn')){ sfxDownload(); return; }
   if(e.target.closest('.mod-card') || e.target.closest('.chip')) sfxTick();
 });
-let LIB = [];
+/* ===== LIBRARY v2: 100 mods per category (manifest picks + live Modrinth fill) ===== */
+const SITE_CATS = {
+  fun:       ['magic','food','mobs','social'],
+  tech:      ['technology','equipment','economy','transportation'],
+  adventure: ['adventure','worldgen','storage'],
+  utility:   ['utility','library','optimization'],
+  general:   ['decoration','game-mechanics','management']
+};
+const CATS = Object.keys(SITE_CATS);
+function normCat(c){
+  c = (c||'').toLowerCase();
+  if (c.includes('tech')) return 'tech';
+  if (c.includes('adventure') || c.includes('world')) return 'adventure';
+  if (c.includes('util') || c.includes('optim') || c.includes('libr') || c.includes('performance')) return 'utility';
+  if (c.includes('fun') || c.includes('magic') || c.includes('food')) return 'fun';
+  return 'general';
+}
+let LIB_BASE = [];
 const libGrid = $('libGrid'), libMsg = $('libMsg');
-function libMatch(m){
-  if (state.loader && m.loader !== state.loader) return false;
-  if (state.cat !== 'all' && m.category !== state.cat) return false;
-  const q = state.query.toLowerCase();
-  if (!q) return true;
-  const hay = [m.name, m.author, m.description, m.loader, m.mc, m.category].concat(m.tags||[]).join(' ').toLowerCase();
-  return hay.includes(q);
+const liveCache = {};
+async function fetchLiveCat(cat){
+  const key = cat + '|' + (state.loader || '');
+  if (liveCache[key]) return liveCache[key];
+  const f = [["project_type:mod"]];
+  if (state.loader) f.push(["categories:" + state.loader]);
+  f.push(SITE_CATS[cat].map(c => "categories:" + c));
+  const url = API + '/search?limit=100&index=downloads&facets=' + encodeURIComponent(JSON.stringify(f));
+  const hits = await fetch(url)
+    .then(r => r.ok ? r.json() : { hits: [] })
+    .then(d => (d.hits || []).map(h => ({
+      slug: h.slug,
+      name: h.title,
+      author: h.author,
+      description: h.description || '',
+      license: (h.license && h.license.id) || 'open-source',
+      icon: h.icon_url || '',
+      source: 'https://modrinth.com/project/' + h.slug,
+      category: cat, sc: cat,
+      loader: (h.display_categories || []).find(c => LOADERS.includes(c)) || '',
+      mc: (h.versions && h.versions.length) ? h.versions[h.versions.length - 1] : '',
+      downloads: fmt(h.downloads),
+      live: true
+    })))
+    .catch(() => []);
+  liveCache[key] = hits;
+  return hits;
 }
-function buildCatChips(){
-  const cats = ['all'].concat([...new Set(LIB.map(m => m.category).filter(Boolean))]);
-  const box = $('catChips');
-  box.innerHTML = cats.map(c => '<button class="chip' + (c===state.cat?' on':'') + '" data-cat="' + esc(c) + '">' + (c==='all'?'All':esc(c)) + '</button>').join('');
+function hay(m){
+  return [m.name, m.author, m.description, m.loader, m.mc, m.category, m.sc].concat(m.tags||[]).join(' ').toLowerCase();
 }
-function renderLibrary(){
-  libGrid.innerHTML = '';
+let libToken = 0, libRender = [], libShown = 0;
+const LIB_PAGE = 24;
+function libCard(m, i){
+  return '<div class="mod-card" style="transition-delay:' + Math.min(i*40,240) + 'ms">' +
+    '<span class="own-tag">Lux</span>' +
+    '<div class="mod-top">' +
+      '<img class="mod-icon" src="' + esc(m.icon) + '" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' +
+      '<div><div class="mod-name">' + esc(m.name) + '</div><div class="mod-by">by <b>' + esc(m.author) + '</b> · ' + esc(m.license) + '</div></div>' +
+    '</div>' +
+    '<div class="mod-desc">' + esc(m.description) + '</div>' +
+    '<div class="mod-tags">' +
+      '<span class="tag">' + esc(m.sc) + '</span>' + (m.loader ? '<span class="tag">' + esc(m.loader) + '</span>' : '') + (m.mc ? '<span class="tag dim">MC ' + esc(m.mc) + '</span>' : '') +
+    '</div>' +
+    '<div class="mod-foot">' +
+      '<span class="mod-dl">' + esc(m.size || m.downloads || 'jar') + ' <a href="' + esc(m.source) + '" target="_blank" rel="noopener" style="color:#7a8a7f;font-size:11px;text-decoration:none">· source ↗</a></span>' +
+      '<button class="btn dl-btn"' + (m.file ? ' data-url="' + esc(m.file) + '" data-name="' + esc(m.filename || (m.id + '.jar')) + '"' : ' data-slug="' + esc(m.slug) + '"') + '>Download ↓</button>' +
+    '</div>' +
+  '</div>';
+}
+async function getAllEntries(){
+  const needed = state.cat === 'all' ? CATS : [state.cat];
+  await Promise.all(needed.map(fetchLiveCat));
+  const out = [], seen = new Set();
+  needed.forEach(cat => {
+    let count = 0;
+    LIB_BASE.filter(m => m.sc === cat && (!state.loader || m.loader === state.loader)).forEach(m => {
+      const k = m.slug || m.id;
+      if (k) { if (seen.has(k)) return; seen.add(k); }
+      out.push(m); count++;
+    });
+    (liveCache[cat + '|' + (state.loader || '')] || []).forEach(h => {
+      if (count >= 100) return;
+      if (state.loader && h.loader !== state.loader) return;
+      if (seen.has(h.slug)) return;
+      seen.add(h.slug);
+      out.push(h); count++;
+    });
+  });
+  return out;
+}
+function renderLibPage(){
+  const slice = libRender.slice(libShown, libShown + LIB_PAGE);
+  libShown += slice.length;
+  slice.forEach((m, i) => libGrid.insertAdjacentHTML('beforeend', libCard(m, i)));
+  requestAnimationFrame(() => { [...libGrid.children].forEach(el => el.classList.add('in')); });
+  $('libMore').style.display = libShown < libRender.length ? 'block' : 'none';
+}
+async function renderLibrary(){
+  const tok = ++libToken;
   libMsg.style.display = 'none';
-  $('libCount').textContent = LIB.length ? LIB.length + (LIB.length===1?' mod':' mods') + ' in library' : '';
-  $('statLib').textContent = LIB.length;
-  if (!LIB.length) {
-    libMsg.textContent = 'Library is empty.';
+  $('libMore').style.display = 'none';
+  libGrid.innerHTML = '';
+  for (let i = 0; i < 8; i++) libGrid.insertAdjacentHTML('beforeend', '<div class="skel"></div>');
+  let all;
+  try {
+    all = await getAllEntries();
+  } catch (e) { all = []; }
+  if (tok !== libToken) return;
+  libGrid.innerHTML = '';
+  const total = all.length;
+  const q = state.query.toLowerCase();
+  libRender = q ? all.filter(m => hay(m).includes(q)) : all;
+  libShown = 0;
+  $('statLib').textContent = total;
+  $('libCount').textContent = total ? total + (total === 1 ? ' mod' : ' mods') + ' in library · synced live' : '';
+  if (!total) {
+    libMsg.textContent = state.loader ? 'Nothing in this category for that loader yet.' : 'Library is empty.';
     libMsg.style.display = 'block'; return;
   }
-  const shown = LIB.filter(libMatch);
-  if (!shown.length) {
+  if (!libRender.length) {
     libMsg.textContent = 'No library mods match — check the catalog below.';
     libMsg.style.display = 'block'; return;
   }
-  shown.forEach((m, i) => libGrid.insertAdjacentHTML('beforeend',
-    '<div class="mod-card" style="transition-delay:' + Math.min(i*60,360) + 'ms">' +
-      '<span class="own-tag">Lux</span>' +
-      '<div class="mod-top">' +
-        '<img class="mod-icon" src="' + esc(m.icon) + '" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' +
-        '<div><div class="mod-name">' + esc(m.name) + '</div><div class="mod-by">by <b>' + esc(m.author) + '</b> · ' + esc(m.license) + '</div></div>' +
-      '</div>' +
-      '<div class="mod-desc">' + esc(m.description) + '</div>' +
-      '<div class="mod-tags">' +
-        '<span class="tag">' + esc(m.category||'mod') + '</span>' + (m.loader ? '<span class="tag">' + esc(m.loader) + '</span>' : '') + (m.mc ? '<span class="tag dim">MC ' + esc(m.mc) + '</span>' : '') +
-      '</div>' +
-      '<div class="mod-foot">' +
-        '<span class="mod-dl">' + esc(m.size || m.downloads || 'jar') + ' <a href="' + esc(m.source) + '" target="_blank" rel="noopener" style="color:#7a8a7f;font-size:11px;text-decoration:none">· source ↗</a></span>' +
-        '<button class="btn dl-btn"' + (m.file ? ' data-url="' + esc(m.file) + '" data-name="' + esc(m.filename || (m.id + '.jar')) + '"' : ' data-slug="' + esc(m.slug) + '"') + '>Download ↓</button>' +
-      '</div>' +
-    '</div>'));
-  requestAnimationFrame(() => [...libGrid.children].forEach(el => el.classList.add('in')));
+  renderLibPage();
 }
+function buildCatChips(){
+  const cats = [['all','All'],['fun','Fun'],['tech','Tech'],['adventure','Adventure'],['utility','Utility'],['general','General']];
+  $('catChips').innerHTML = cats.map(p => '<button class="chip' + (state.cat === p[0] ? ' on' : '') + '" data-cat="' + p[0] + '">' + p[1] + '</button>').join('');
+}
+$('libMore').addEventListener('click', renderLibPage);
 async function downloadJar(btn){
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = 'Fetching…';
@@ -652,7 +736,8 @@ const MANIFESTS = ['mods.json','fun.json','tech.json','adventure.json','utility.
 Promise.all(MANIFESTS.map(f => fetch(f + '?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])))
   .then(lists => {
     const seen = new Set();
-    LIB = [].concat(...lists).filter(m => {
+    LIB_BASE = [].concat(...lists).filter(m => {
+      m.sc = normCat(m.category);
       const key = m.slug || m.id;
       if (key && seen.has(key)) return false;
       if (key) seen.add(key);
