@@ -156,7 +156,7 @@ footer b{color:#fff;font-weight:600}
 <nav>
   <div class="logo" id="logo">LUX<em>_MODS_</em></div>
   <div class="nav-links">
-    <a href="#library">Library</a><a href="#mods">Catalog</a><a href="#loaders">Loaders</a><a href="#how">How</a><a class="play-link" href="play.html">Play</a>
+    <a href="#library">Library</a><a href="#mods">Catalog</a><a href="#loaders">Loaders</a><a href="#how">How</a><a class="play-link" href="play.html">Play</a><a class="play-link" href="guest.html">Guest</a>
     <a class="btn" href="#cta">Upload</a>
   </div>
 </nav>
@@ -335,7 +335,6 @@ $('soundBtn').addEventListener('click', async () => {
   }catch(e){}
 });
 async function sfxTick(){
-
 try{
     const ac = ensureAudio(); if(!ac) return;
     if(ac.state!=='running') await ac.resume();
