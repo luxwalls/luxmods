@@ -4,596 +4,381 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lux Mods — Minecraft Mod Hosting</title>
-<meta name="description" content="Lux Mods — a clean home for Minecraft mods. Host, share, and download Fabric, Forge, NeoForge, and Quilt mods.">
+<meta name="description" content="Lux Mods — a curated Minecraft mod library by Lux Walls, with live Modrinth search. Fabric, Forge, NeoForge and Quilt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#000;
-  --glass:rgba(10,10,12,.55);
-  --stroke:rgba(255,255,255,.12);
-  --txt:#f2f2f5;
-  --dim:#9a9aa5;
-  --glow-s:0 0 12px rgba(255,255,255,.35), 0 0 32px rgba(255,255,255,.18);
-  --glow-l:0 0 18px rgba(255,255,255,.45), 0 0 60px rgba(255,255,255,.25);
-  --mc:#22c55e;
-  --mc-dark:#052e16;
-  --mc-glow:0 0 16px rgba(34,197,94,.5), 0 0 50px rgba(34,197,94,.25);
+:root{
+  --bg:#000; --glass:rgba(10,10,12,.55); --stroke:rgba(255,255,255,.12);
+  --txt:#f2f2f5; --dim:#9a9aa5;
+  --glow-s:0 0 12px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.18);
+  --glow-l:0 0 18px rgba(255,255,255,.45),0 0 60px rgba(255,255,255,.25);
+  --mc:#22c55e; --mc-dark:#052e16;
+  --mc-glow:0 0 16px rgba(34,197,94,.5),0 0 50px rgba(34,197,94,.25);
   --danger:#ef4444;
-  --danger-glow:0 0 16px rgba(239,68,68,.5), 0 0 40px rgba(239,68,68,.2);
 }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-::-webkit-scrollbar { width:8px; }
-::-webkit-scrollbar-track { background:#0a0a0c; }
-::-webkit-scrollbar-thumb { background:rgba(255,255,255,.3); border-radius:8px; }
-html { scroll-behavior:smooth; }
-body {
-  background:var(--bg);
-  color:var(--txt);
-  min-height:100dvh;
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  overflow-x:hidden;
-}
-
-/* ===== SPLASH ===== */
-#splash {
-  position:fixed; inset:0; z-index:400;
-  background:#000;
-  display:grid; place-items:center;
-  transition:opacity .9s ease;
-}
-#splash.gone { opacity:0; pointer-events:none; }
-.splash-inner { text-align:center; padding:24px; max-width:92vw; }
-.lux-word {
-  font-family:'Cinzel',serif; font-weight:900;
-  font-size:clamp(30px, 8.5vw, 78px);
-  color:#fff; letter-spacing:.1em; line-height:1.18;
-  display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline;
-  text-shadow:var(--glow-l);
-}
-.lux-word .wrd { display:inline-flex; white-space:nowrap; }
-.lux-word span {
-  display:inline-block; opacity:0; transform:translateY(26px);
-  will-change:transform,opacity;
-  animation:letterIn .55s cubic-bezier(.2,.7,.3,1) forwards;
-}
-.lux-word .sp { width:.45em; }
-@keyframes letterIn { to { opacity:1; transform:none; } }
-.splash-line {
-  width:0; height:1px; background:#fff;
-  margin:24px auto 0;
-  box-shadow:var(--glow-s);
-  animation:lineGrow .9s cubic-bezier(.6,0,.4,1) .5s forwards;
-}
-@keyframes lineGrow { to { width:min(380px, 64vw); } }
-.splash-credit {
-  margin-top:24px; font-size:clamp(11px,2.4vw,15px);
-  letter-spacing:.32em; color:#f2f2f5;
-  opacity:0; text-transform:lowercase;
-  animation:creditIn .8s ease .9s forwards;
-}
-@keyframes creditIn { to { opacity:0.8; } }
-
-/* ===== NAV ===== */
-nav {
-  position:fixed; top:0; left:0; right:0; z-index:200;
-  display:flex; align-items:center; gap:22px;
-  padding:14px clamp(16px, 4vw, 42px);
-  background:rgba(0,0,0,.35);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--stroke);
-}
-.logo {
-  font-family:'Cinzel',serif; font-weight:900; font-size:19px;
-  letter-spacing:.14em; color:#fff; text-shadow:var(--glow-s);
-  cursor:pointer; user-select:none; white-space:nowrap;
-}
-.logo em { font-style:normal; color:var(--mc); text-shadow:var(--mc-glow); }
-.nav-links { display:flex; gap:4px; margin-left:auto; }
-.nav-links a {
-  color:var(--dim); text-decoration:none; font-weight:600; font-size:13px;
-  padding:8px 14px; border-radius:10px;
-  transition:color .3s, background .3s;
-}
-.nav-links a:hover { color:#fff; background:rgba(255,255,255,.06); }
-.btn {
-  display:inline-flex; align-items:center; gap:8px;
-  font-family:inherit; font-weight:800; font-size:13px;
-  letter-spacing:.06em; text-transform:uppercase;
-  color:#030904; background:var(--mc);
-  border:none; border-radius:12px; cursor:pointer;
-  padding:11px 20px; text-decoration:none;
-  box-shadow:var(--mc-glow);
-  transition:transform .25s cubic-bezier(.2,.8,.3,1), box-shadow .25s;
-}
-.btn:hover { transform:translateY(-2px); box-shadow:0 0 22px rgba(34,197,94,.65), 0 0 60px rgba(34,197,94,.35); }
-
-/* ===== HERO ===== */
-.hero {
-  min-height:100dvh; display:grid; place-items:center;
-  text-align:center; position:relative;
-  padding:120px 20px 80px;
-  background:
-    radial-gradient(60% 40% at 50% 8%, rgba(34,197,94,.10), transparent 70%),
-    radial-gradient(45% 35% at 85% 85%, rgba(255,255,255,.06), transparent 70%),
-    #000;
-}
-.hero h1 {
-  font-family:'Cinzel',serif; font-weight:900;
-  font-size:clamp(38px, 9vw, 96px);
-  letter-spacing:.08em; color:#fff;
-  text-shadow:var(--glow-l);
-}
-.hero h1 em { font-style:normal; color:var(--mc); text-shadow:var(--mc-glow); }
-.hero p {
-  margin-top:18px; color:var(--dim);
-  font-size:clamp(14px, 2.6vw, 18px);
-  max-width:640px; margin-left:auto; margin-right:auto;
-}
-.search-wrap {
-  margin:34px auto 0; max-width:620px;
-  display:flex; align-items:center; gap:10px;
-  padding:10px 10px 10px 20px;
-  background:var(--glass);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--stroke); border-radius:16px;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);
-}
-.search-wrap svg { flex:none; opacity:.5; }
-.search-wrap input {
-  flex:1; min-width:0; background:none; border:none; outline:none;
-  color:var(--txt); font-family:inherit; font-size:15px; font-weight:600;
-}
-.search-wrap input::placeholder { color:var(--dim); }
-.chips { margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-.chip {
-  font-family:inherit; font-weight:800; font-size:12px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--dim);
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--stroke); border-radius:999px;
-  padding:8px 16px; cursor:pointer;
-  transition:all .25s;
-}
-.chip:hover { color:#fff; border-color:rgba(255,255,255,.3); }
-.chip.on { color:#030904; background:var(--mc); border-color:var(--mc); box-shadow:var(--mc-glow); }
-.stats {
-  margin-top:56px; display:flex; flex-wrap:wrap; gap:18px 48px; justify-content:center;
-}
-.stat .n { font-family:'Cinzel',serif; font-weight:900; font-size:clamp(22px,4vw,34px); color:#fff; text-shadow:var(--glow-s); }
-.stat .l { margin-top:4px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); }
-
-/* ===== SECTIONS ===== */
-section { padding:clamp(64px, 10vw, 110px) clamp(16px, 4vw, 42px); max-width:1200px; margin:0 auto; }
-.sec-head { text-align:center; margin-bottom:44px; }
-.sec-head h2 {
-  font-family:'Cinzel',serif; font-weight:900; font-size:clamp(26px, 5vw, 44px);
-  letter-spacing:.1em; color:#fff; text-shadow:var(--glow-s);
-}
-.sec-head p { margin-top:12px; color:var(--dim); font-size:14px; }
-
-/* ===== MOD GRID ===== */
-.mods-grid {
-  display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px;
-}
-.mod-card {
-  background:var(--glass);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--stroke); border-radius:16px;
-  padding:20px;
-  display:flex; flex-direction:column; gap:12px;
-  transition:transform .35s cubic-bezier(.2,.8,.3,1), border-color .35s, box-shadow .35s;
-}
-.mod-card:hover {
-  transform:translateY(-6px);
-  border-color:rgba(34,197,94,.45);
-  box-shadow:var(--mc-glow), 0 20px 50px rgba(0,0,0,.6);
-}
-.mod-top { display:flex; align-items:center; gap:14px; }
-.mod-icon {
-  flex:none; width:52px; height:52px; border-radius:12px;
-  display:grid; place-items:center;
-  background:var(--mc-dark); border:1px solid rgba(34,197,94,.35);
-  box-shadow:0 0 18px rgba(34,197,94,.2);
-}
-.mod-name { font-weight:800; font-size:16px; color:#fff; }
-.mod-by { font-size:12px; color:var(--dim); margin-top:2px; }
-.mod-by b { color:#9fd8b4; font-weight:600; }
-.mod-desc { font-size:13px; line-height:1.6; color:var(--dim); flex:1; }
-.mod-meta { display:flex; flex-wrap:wrap; gap:6px; }
-.pill {
-  font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-  padding:5px 10px; border-radius:999px;
-  border:1px solid var(--stroke); color:var(--dim);
-  background:rgba(255,255,255,.04);
-}
-.pill.loader { color:var(--mc); border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.08); }
-.mod-foot { display:flex; align-items:center; justify-content:space-between; margin-top:2px; }
-.dl { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--dim); }
-.dl b { color:#fff; }
-.dl-btn {
-  font-family:inherit; font-weight:800; font-size:11px; letter-spacing:.08em;
-  text-transform:uppercase; color:#030904; background:var(--mc);
-  border:none; border-radius:10px; padding:9px 16px; cursor:pointer;
-  box-shadow:0 0 12px rgba(34,197,94,.4);
-  transition:transform .25s, box-shadow .25s;
-}
-.dl-btn:hover { transform:translateY(-2px); box-shadow:var(--mc-glow); }
-.no-results { grid-column:1/-1; text-align:center; color:var(--dim); padding:48px 0; font-weight:600; }
-
-/* ===== LOADERS ===== */
-.loaders-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; }
-.loader-card {
-  text-align:center; padding:30px 22px;
-  background:var(--glass);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--stroke); border-radius:16px;
-  transition:transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s;
-}
-.loader-card:hover { transform:translateY(-6px); box-shadow:var(--glow-s), 0 20px 50px rgba(0,0,0,.6); }
-.loader-card .ic { font-size:30px; text-shadow:var(--mc-glow); }
-.loader-card h3 { margin-top:12px; font-family:'Cinzel',serif; font-weight:700; font-size:17px; letter-spacing:.08em; color:#fff; }
-.loader-card p { margin-top:8px; font-size:12px; color:var(--dim); line-height:1.6; }
-.loader-card .ver { margin-top:12px; display:inline-block; font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--mc); border:1px solid rgba(34,197,94,.4); border-radius:999px; padding:5px 12px; }
-
-/* ===== HOW ===== */
-.how-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:18px; counter-reset:step; }
-.how-card {
-  position:relative; padding:28px 24px;
-  background:var(--glass);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--stroke); border-radius:16px;
-}
-.how-card .num {
-  font-family:'Cinzel',serif; font-weight:900; font-size:40px;
-  color:transparent; -webkit-text-stroke:1px rgba(34,197,94,.6);
-  text-shadow:0 0 24px rgba(34,197,94,.25);
-}
-.how-card h3 { margin-top:10px; font-weight:800; font-size:16px; color:#fff; }
-.how-card p { margin-top:8px; font-size:13px; line-height:1.7; color:var(--dim); }
-
-/* ===== CTA ===== */
-.cta {
-  text-align:center; position:relative;
-  padding:clamp(64px,9vw,110px) clamp(16px,4vw,42px);
-  background:
-    radial-gradient(50% 60% at 50% 50%, rgba(34,197,94,.12), transparent 70%),
-    #000;
-}
-.cta h2 { font-family:'Cinzel',serif; font-weight:900; font-size:clamp(26px,5vw,44px); letter-spacing:.1em; color:#fff; text-shadow:var(--glow-s); }
-.cta p { margin-top:14px; color:var(--dim); font-size:14px; }
-.cta .btn { margin-top:28px; font-size:14px; padding:15px 34px; }
-
-/* ===== FOOTER ===== */
-footer {
-  border-top:1px solid var(--stroke);
-  padding:34px clamp(16px,4vw,42px);
-  display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center; justify-content:space-between;
-  color:var(--dim); font-size:12px; font-weight:600;
-}
-footer a { color:var(--dim); text-decoration:none; }
-footer a:hover { color:#fff; }
-
-/* ===== MOD RELEASE TOAST ===== */
-#modNote {
-  position:fixed; bottom:20px; right:20px; left:20px; margin-left:auto; z-index:250;
-  max-width:380px; display:flex; gap:12px; align-items:center;
-  cursor:pointer; padding:10px 14px; border-radius:16px;
-  background:rgba(8,14,10,.92);
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(34,197,94,.4);
-  box-shadow:var(--mc-glow), 0 20px 50px rgba(0,0,0,.7);
-  opacity:0; transform:translateY(120%);
-  transition:transform .6s cubic-bezier(.2,.8,.3,1), opacity .6s;
-}
-#modNote.show { opacity:1; transform:translateY(0); }
-#modNote.hide { opacity:0; transform:translateY(120%); pointer-events:none; }
-#modNote .nt { flex:1; min-width:0; }
-#modNote .nt .tag { font-size:10px; letter-spacing:.18em; font-weight:800; color:var(--mc); text-transform:uppercase; }
-#modNote .nt .t { font-size:14px; font-weight:800; color:#fff; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-#modNote .nt .s { font-size:11px; color:#a3b8ac; margin-top:1px; }
-#modNote .nx { flex:none; background:none; border:none; color:#7a8a7f; font-size:18px; cursor:pointer; padding:4px; line-height:1; }
-#modNote .nx:hover { color:#fff; }
-#modNote .go { flex:none; font-size:11px; font-weight:800; letter-spacing:.08em; color:#030904; background:var(--mc); padding:7px 13px; border-radius:10px; box-shadow:var(--mc-glow); }
-
-/* ===== CREEPER GLITCH OVERLAY ===== */
-#creeperGlitch {
-  position:fixed; inset:0; z-index:290; display:none;
-  background:#000; overflow:hidden;
-}
-#creeperGlitch.on { display:block; animation:glitchFlash .95s steps(1) forwards; }
-#creeperGlitch .face { position:absolute; inset:0; display:grid; place-items:center; }
-#creeperGlitch svg {
-  width:min(60vw, 380px); height:auto;
-  animation:portraitJitter .95s steps(2) forwards;
-  filter:drop-shadow(0 0 40px rgba(34,197,94,.7));
-}
-#creeperGlitch::after {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.35) 3px 4px);
-}
-#creeperGlitch .boomtxt {
-  position:absolute; left:50%; bottom:14%; transform:translateX(-50%);
-  font-family:'Cinzel',serif; font-weight:900;
-  font-size:clamp(40px,10vw,110px);
-  color:#eafff0; letter-spacing:.18em;
-  text-shadow:3px 0 #f00, -3px 0 #0ff, 0 0 40px rgba(34,197,94,.8);
-  animation:txtGlitch .95s steps(1) forwards;
-}
-@keyframes glitchFlash {
-  0%{opacity:1} 8%{opacity:.85} 10%{opacity:1} 20%{opacity:.7} 22%{opacity:1}
-  55%{opacity:1} 70%{opacity:.9} 100%{opacity:0}
-}
-@keyframes portraitJitter {
-  0%{transform:translate(0,0) scale(1.05)}
-  15%{transform:translate(-14px,6px) scale(1.05)}
-  30%{transform:translate(10px,-8px) scale(1.06)}
-  45%{transform:translate(-8px,-4px) scale(1.05)}
-  60%{transform:translate(12px,5px) scale(1.04)}
-  80%{transform:translate(-4px,2px) scale(1.03)}
-  100%{transform:translate(0,0) scale(1)}
-}
-@keyframes txtGlitch {
-  0%{opacity:1; transform:translateX(-50%) translate(0,0)}
-  15%{transform:translateX(-50%) translate(-6px,3px)}
-  30%{transform:translateX(-50%) translate(6px,-4px)}
-  45%{transform:translateX(-50%) translate(-4px,-2px)}
-  60%{transform:translateX(-50%) translate(5px,3px)}
-  80%{transform:translateX(-50%) translate(-3px,1px)}
-  100%{opacity:0; transform:translateX(-50%) translate(0,0)}
-}
-
-/* ===== REVEAL ===== */
-.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
-.reveal.in { opacity:1; transform:none; }
-
-@media (max-width:640px) {
-  .nav-links a { padding:8px 9px; font-size:12px; }
-  .nav-links { gap:0; }
-  nav .btn { padding:9px 14px; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0a0a0c}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:8px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+#splash{position:fixed;inset:0;z-index:400;background:#000;display:grid;place-items:center;transition:opacity .9s ease;animation:splashAutoGone .9s ease 3.2s forwards}
+#splash.gone{opacity:0;pointer-events:none}
+@keyframes splashAutoGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+.splash-inner{text-align:center;padding:24px;max-width:92vw}
+.lux-word{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(30px,8.5vw,78px);color:#fff;letter-spacing:.1em;line-height:1.18;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;text-shadow:var(--glow-l)}
+.lux-word .wrd{display:inline-flex;white-space:nowrap}
+.lux-word span{display:inline-block;opacity:0;transform:translateY(26px);will-change:transform,opacity;animation:letterIn .55s cubic-bezier(.2,.7,.3,1) forwards}
+.lux-word .sp{width:.45em}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.splash-line{width:0;height:1px;background:#fff;margin:24px auto 0;box-shadow:var(--glow-s);animation:lineGrow .9s cubic-bezier(.6,0,.4,1) .5s forwards}
+@keyframes lineGrow{to{width:min(380px,64vw)}}
+.splash-credit{margin-top:24px;font-size:clamp(11px,2.4vw,15px);letter-spacing:.32em;color:#f2f2f5;opacity:0;text-transform:lowercase;animation:creditIn .8s ease .9s forwards}
+@keyframes creditIn{to{opacity:.8}}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;gap:22px;padding:14px clamp(16px,4vw,42px);background:rgba(0,0,0,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--stroke)}
+.logo{font-family:'Cinzel',serif;font-weight:900;font-size:19px;letter-spacing:.14em;color:#fff;text-shadow:var(--glow-s);cursor:pointer;user-select:none;white-space:nowrap}
+.logo em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;transition:color .3s,background .3s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#030904;background:var(--mc);border:none;border-radius:12px;cursor:pointer;padding:11px 20px;text-decoration:none;box-shadow:var(--mc-glow);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(34,197,94,.65),0 0 60px rgba(34,197,94,.35)}
+.hero{min-height:100dvh;display:grid;place-items:center;text-align:center;position:relative;padding:120px 20px 80px;background:radial-gradient(60% 40% at 50% 8%,rgba(34,197,94,.10),transparent 70%),radial-gradient(45% 35% at 85% 85%,rgba(255,255,255,.06),transparent 70%),#000}
+.hero h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(38px,9vw,96px);letter-spacing:.08em;color:#fff;text-shadow:var(--glow-l)}
+.hero h1 em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
+.hero p{margin-top:18px;color:var(--dim);font-size:clamp(14px,2.6vw,18px);max-width:640px;margin-left:auto;margin-right:auto}
+.search-wrap{margin:34px auto 0;max-width:620px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.search-wrap svg{flex:none;opacity:.5}
+.search-wrap input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--txt);font-family:inherit;font-size:15px;font-weight:600}
+.search-wrap input::placeholder{color:var(--dim)}
+.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .25s}
+.chip:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.chip.on{color:#030904;background:var(--mc);border-color:var(--mc);box-shadow:var(--mc-glow)}
+.stats{margin-top:56px;display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:center}
+.stat .n{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(22px,4vw,34px);color:#fff;text-shadow:var(--glow-s)}
+.stat .l{margin-top:4px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(64px,10vw,110px) clamp(16px,4vw,42px);max-width:1200px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5vw,44px);letter-spacing:.1em;color:#fff;text-shadow:var(--glow-s)}
+.sec-head p{margin-top:12px;color:var(--dim);font-size:15px}
+.live-dot{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mc);margin-top:14px}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--mc);box-shadow:var(--mc-glow);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.lib-count{margin-top:8px;font-size:12px;color:var(--dim);letter-spacing:.08em}
+#libGrid,#modsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.mod-card{position:relative;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--txt);transition:transform .3s cubic-bezier(.2,.8,.3,1),border-color .3s,box-shadow .3s;opacity:0;transform:translateY(24px)}
+.mod-card.in{opacity:1;transform:none}
+.mod-card:hover{transform:translateY(-6px);border-color:rgba(34,197,94,.45);box-shadow:var(--mc-glow)}
+.mod-top{display:flex;gap:14px;align-items:flex-start}
+.mod-icon{width:56px;height:56px;flex:none;border-radius:14px;border:1px solid var(--stroke);object-fit:cover;background:var(--mc-dark)}
+.mod-name{font-weight:800;font-size:16px;line-height:1.3;color:#fff}
+.mod-by{font-size:12px;color:var(--dim);margin-top:3px}
+.mod-by b{color:var(--mc);font-weight:600}
+.mod-desc{font-size:13px;color:var(--dim);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mod-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mc);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:999px;padding:4px 10px}
+.tag.dim{color:var(--dim);border-color:var(--stroke);background:rgba(255,255,255,.04)}
+.mod-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.mod-dl{font-size:12px;font-weight:800;color:#fff}
+.mod-dl svg{vertical-align:-2px;margin-right:4px;opacity:.7}
+.mod-foot .btn{padding:8px 14px;font-size:11px}
+.own-tag{position:absolute;top:14px;right:14px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#030904;background:var(--mc);border-radius:999px;padding:3px 9px;box-shadow:var(--mc-glow)}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:18px;border:1px solid var(--stroke);min-height:220px}
+@keyframes shimmer{to{background-position:-200% 0}}
+#gridMsg,#libMsg{text-align:center;color:var(--dim);font-size:14px;padding:40px 0;display:none}
+#gridMsg.error{color:var(--danger)}
+#loadMore{margin:36px auto 0;display:none}
+.loader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.loader-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:18px;padding:28px;text-align:center;transition:border-color .3s,transform .3s}
+.loader-card:hover{border-color:rgba(34,197,94,.45);transform:translateY(-4px)}
+.loader-card .ico{font-size:34px}
+.loader-card h3{font-family:'Cinzel',serif;font-weight:700;font-size:17px;letter-spacing:.14em;margin-top:12px;color:#fff}
+.loader-card p{font-size:13px;color:var(--dim);margin-top:10px;line-height:1.55}
+.loader-card .ver{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mc);margin-top:12px;display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--glass);border:1px solid var(--stroke);border-radius:18px;padding:28px}
+.step .num{font-family:'Cinzel',serif;font-weight:900;font-size:26px;color:var(--mc);text-shadow:var(--mc-glow)}
+.step h3{margin-top:12px;font-size:16px;font-weight:800;color:#fff}
+.step p{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.6}
+.cta-inner{text-align:center;background:var(--glass);border:1px solid var(--stroke);border-radius:26px;padding:clamp(40px,7vw,80px) 24px;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.cta-inner h2{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(28px,6vw,54px);letter-spacing:.1em;color:#fff;text-shadow:var(--glow-s)}
+.cta-inner p{margin-top:16px;color:var(--dim);max-width:520px;margin-left:auto;margin-right:auto;font-size:15px;line-height:1.6}
+.cta-inner .btn{margin-top:30px}
+.mr-credit{margin-top:26px;font-size:11px;color:var(--dim);letter-spacing:.06em}
+.mr-credit a{color:var(--mc);text-decoration:none}
+footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;font-size:12px;color:var(--dim)}
+footer b{color:#fff;font-weight:600}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+#modNote{position:fixed;bottom:20px;left:20px;right:20px;margin-left:auto;z-index:250;max-width:380px;display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px 14px;border-radius:16px;background:rgba(8,14,10,.92);backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7);opacity:0;transform:translateY(120%);transition:transform .6s cubic-bezier(.2,.8,.3,1),opacity .6s}
+#modNote.show{opacity:1;transform:translateY(0)}
+#modNote.hide{opacity:0;transform:translateY(120%);pointer-events:none}
+#modNote img{width:64px;height:44px;object-fit:cover;border-radius:10px;flex:none;border:1px solid rgba(34,197,94,.35)}
+#modNote .nt{flex:1;min-width:0}
+#modNote .nt .tag{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--mc);text-transform:uppercase}
+#modNote .nt .t{font-size:14px;font-weight:800;color:#fff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modNote .nt .s{font-size:11px;color:#a3b8ac;margin-top:1px}
+#noteClose{flex:none;background:none;border:none;color:#7a8a7f;font-size:18px;cursor:pointer;padding:4px;line-height:1}
+#noteClose:hover{color:#fff}
+#creeperGlitch{position:fixed;inset:0;z-index:290;display:none;background:#000;overflow:hidden}
+#creeperGlitch.on{display:block;animation:glitchFlash .95s steps(1) forwards}
+#creeperGlitch::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.35) 3px 4px)}
+#creeperGlitch .doomtxt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Cinzel',serif;font-weight:900;font-size:clamp(40px,10vw,110px);color:#eafff0;letter-spacing:.18em;text-shadow:3px 0 #f00,-3px 0 #0ff,0 0 40px rgba(34,197,94,.8);animation:txtGlitch .95s steps(1) forwards}
+@keyframes glitchFlash{0%{opacity:1}8%{opacity:.85}10%{opacity:1}20%{opacity:.7}22%{opacity:1}55%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+@keyframes txtGlitch{0%{transform:translate(-50%,-50%) skewX(8deg)}30%{transform:translate(-52%,-50%) skewX(-6deg)}60%{transform:translate(-48%,-50%) skewX(4deg)}100%{transform:translate(-50%,-50%)}}
+@media(max-width:640px){
+  .nav-links a:not(.btn){display:none}
+  .stats{gap:14px 32px}
 }
 </style>
 </head>
 <body>
-
-<!-- ===== SPLASH ===== -->
-<div id="splash">
-  <div class="splash-inner">
-    <div class="lux-word" id="splashWord"></div>
-    <div class="splash-line"></div>
-    <div class="splash-credit">minecraft mod hosting</div>
-  </div>
-</div>
-
-<!-- ===== NAV ===== -->
+<div id="splash"><div class="splash-inner">
+  <div class="lux-word" id="splashWord"></div>
+  <div class="splash-line"></div>
+  <div class="splash-credit">minecraft mod hosting</div>
+</div></div>
 <nav>
-  <div class="logo" id="logo" title="...">LUX <em>MODS</em></div>
+  <div class="logo" id="logo">LUX<em>_MODS_</em></div>
   <div class="nav-links">
-    <a href="#mods">Mods</a>
-    <a href="#loaders">Loaders</a>
-    <a href="#how">How it works</a>
+    <a href="#library">Library</a><a href="#mods">Catalog</a><a href="#loaders">Loaders</a><a href="#how">How</a>
+    <a class="btn" href="#cta">Upload</a>
   </div>
-  <a class="btn" href="#cta">Upload</a>
 </nav>
-
-<!-- ===== HERO ===== -->
-<header class="hero">
+<header class="hero" id="top">
   <div>
     <h1>LUX <em>MODS</em></h1>
-    <p>A clean home for Minecraft mods. Host, share, and download Fabric, Forge, NeoForge and Quilt mods — zero clutter, pure glass.</p>
+    <p>A curated Minecraft mod library by Lux Walls, plus live search across the whole Modrinth catalog. One search bar, everything.</p>
     <div class="search-wrap">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="heroSearch" type="text" placeholder="Search mods..." autocomplete="off">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="heroSearch" type="text" placeholder="Search my library + the catalog — try 'sodium', 'create', 'shaders'..." autocomplete="off">
     </div>
     <div class="chips" id="loaderChips">
-      <button class="chip on" data-loader="all">All</button>
-      <button class="chip" data-loader="Fabric">Fabric</button>
-      <button class="chip" data-loader="Forge">Forge</button>
-      <button class="chip" data-loader="NeoForge">NeoForge</button>
-      <button class="chip" data-loader="Quilt">Quilt</button>
+      <button class="chip on" data-loader="">All</button>
+      <button class="chip" data-loader="fabric">Fabric</button>
+      <button class="chip" data-loader="forge">Forge</button>
+      <button class="chip" data-loader="neoforge">NeoForge</button>
+      <button class="chip" data-loader="quilt">Quilt</button>
     </div>
     <div class="stats">
-      <div class="stat"><div class="n">12,480</div><div class="l">Mods hosted</div></div>
-      <div class="stat"><div class="n">89.2M</div><div class="l">Downloads</div></div>
-      <div class="stat"><div class="n">3,160</div><div class="l">Authors</div></div>
+      <div class="stat"><div class="n" id="statLib">0</div><div class="l">In my library</div></div>
+      <div class="stat"><div class="n" id="statMods">—</div><div class="l">Catalog indexed</div></div>
+      <div class="stat"><div class="n" id="statAuthors">—</div><div class="l">Authors shown</div></div>
     </div>
   </div>
 </header>
-
-<!-- ===== MODS ===== -->
+<section id="library">
+  <div class="sec-head">
+    <h2>MY LIBRARY</h2>
+    <p>Hand-picked, license-checked mods — curated &amp; shared by Lux Walls.</p>
+    <div class="live-dot"><i></i>Direct downloads · no redirects · authors credited</div>
+    <div class="chips" id="catChips"></div>
+    <div class="lib-count" id="libCount"></div>
+  </div>
+  <div id="libGrid"></div>
+  <div id="libMsg"></div>
+</section>
 <section id="mods">
-  <div class="sec-head reveal">
-    <h2>FEATURED MODS</h2>
-    <p>Search live below — the grid filters as you type.</p>
+  <div class="sec-head">
+    <h2>FROM THE CATALOG</h2>
+    <p>Everything else on Modrinth — live results, updated daily.</p>
+    <div class="live-dot"><i></i>Live from Modrinth</div>
   </div>
-  <div class="mods-grid" id="modsGrid"></div>
+  <div id="modsGrid"></div>
+  <div id="gridMsg"></div>
+  <button class="btn" id="loadMore">Load more</button>
 </section>
-
-<!-- ===== LOADERS ===== -->
 <section id="loaders">
-  <div class="sec-head reveal">
-    <h2>LOADERS WE SUPPORT</h2>
-    <p>Every major mod loader, first-class treatment.</p>
-  </div>
-  <div class="loaders-grid">
-    <div class="loader-card reveal"><div class="ic">⛏</div><h3>FABRIC</h3><p>Lightweight, fast, and modern. Perfect for performance-focused modpacks.</p><span class="ver">1.16 → 1.21.x</span></div>
-    <div class="loader-card reveal"><div class="ic">🔨</div><h3>FORGE</h3><p>The classic heavyweight. Deep API access for ambitious content mods.</p><span class="ver">1.7 → 1.21.x</span></div>
-    <div class="loader-card reveal"><div class="ic">⚡</div><h3>NEOFORGE</h3><p>The community fork of Forge, reborn with cleaner patches and faster updates.</p><span class="ver">1.20 → 1.21.x</span></div>
-    <div class="loader-card reveal"><div class="ic">🧵</div><h3>QUILT</h3><p>Compatible with Fabric mods, extensible by design, community-driven.</p><span class="ver">1.14 → 1.21.x</span></div>
+  <div class="sec-head"><h2>LOADERS WE SUPPORT</h2><p>Every major mod loader, first-class treatment.</p></div>
+  <div class="loader-grid">
+    <div class="loader-card reveal"><div class="ico">⛏</div><h3>FABRIC</h3><p>Lightweight, fast, and modern. Perfect for performance-focused modpacks.</p><span class="ver">1.16 → 1.21.x</span></div>
+    <div class="loader-card reveal"><div class="ico">🔨</div><h3>FORGE</h3><p>The classic heavyweight. Deep API access for ambitious content mods.</p><span class="ver">1.7 → 1.21.x</span></div>
+    <div class="loader-card reveal"><div class="ico">⚡</div><h3>NEOFORGE</h3><p>The community fork of Forge, reborn with cleaner patches and faster updates.</p><span class="ver">1.20 → 1.21.x</span></div>
+    <div class="loader-card reveal"><div class="ico">🧵</div><h3>QUILT</h3><p>Compatible with Fabric mods, extensible by design, community-driven.</p><span class="ver">1.14 → 1.21.x</span></div>
   </div>
 </section>
-
-<!-- ===== HOW IT WORKS ===== -->
 <section id="how">
-  <div class="sec-head reveal">
-    <h2>HOW IT WORKS</h2>
-    <p>From your build to the whole community in three steps.</p>
-  </div>
-  <div class="how-grid">
-    <div class="how-card reveal"><div class="num">01</div><h3>Upload your jar</h3><p>Drag in your built .jar, add a description, icon, and supported versions. Takes under a minute.</p></div>
-    <div class="how-card reveal"><div class="num">02</div><h3>We verify &amp; scan</h3><p>Every upload is malware-scanned and metadata-verified automatically. No wait queues.</p></div>
-    <div class="how-card reveal"><div class="num">03</div><h3>Players download</h3><p>Instant CDN delivery worldwide, versioned changelogs, and one-click updates for modpacks.</p></div>
+  <div class="sec-head"><h2>HOW IT WORKS</h2><p>From your build to the whole community in three steps.</p></div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">01</div><h3>Upload your jar</h3><p>Drop your built .jar in the repo's <b>mods/</b> folder, add one entry to <b>mods.json</b>. Takes under a minute.</p></div>
+    <div class="step reveal"><div class="num">02</div><h3>License-checked</h3><p>Only CC-permissive or open-source mods get in. Authors always credited, sources always linked.</p></div>
+    <div class="step reveal"><div class="num">03</div><h3>Players download</h3><p>Direct download — no wait pages, no ad redirects, no accounts.</p></div>
   </div>
 </section>
-
-<!-- ===== CTA ===== -->
-<section class="cta" id="cta">
-  <h2>READY TO PUBLISH?</h2>
-  <p>Join 3,160+ authors hosting their creations on Lux Mods. Free forever for open-source mods.</p>
-  <a class="btn" href="#cta" id="uploadBtn">Upload a mod</a>
+<section id="cta">
+  <div class="cta-inner reveal">
+    <h2>READY TO PUBLISH?</h2>
+    <p>Got a mod with a permissive license? Contribute to the library, or publish your own on Modrinth — free forever for open-source mods.</p>
+    <a class="btn" href="https://modrinth.com/dashboard/projects/create" target="_blank" rel="noopener">Publish a mod ↗</a>
+    <div class="mr-credit">Live catalog powered by the <a href="https://modrinth.com" target="_blank" rel="noopener">Modrinth API</a></div>
+  </div>
 </section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div>LUX MODS — © 2026 Lux Walls. Not affiliated with Mojang or Microsoft.</div>
-  <div><a href="#mods">Browse</a> · <a href="#how">Docs</a> · <a href="#cta">Upload</a></div>
-</footer>
-
-<!-- ===== MOD RELEASE TOAST ===== -->
-<div id="modNote">
-  <div class="nt">
-    <div class="tag">New release</div>
-    <div class="t" id="noteTitle">Lux Core Engine</div>
-    <div class="s" id="noteSub">v3.2.0 · for Minecraft 1.21.4</div>
-  </div>
-  <button class="nx" id="noteClose" aria-label="Dismiss">✕</button>
-  <span class="go">Get</span>
+<footer><b>LUX MODS</b> · curated library + live catalog · © 2026 Lux Walls</footer>
+<div id="modNote" class="hide">
+  <img id="noteImg" src="" alt="">
+  <div class="nt"><div class="tag" id="noteTag">Synced</div><div class="t" id="noteTitle"></div><div class="s" id="noteSub"></div></div>
+  <button id="noteClose">×</button>
 </div>
-
-<!-- ===== CREEPER GLITCH ===== -->
-<div id="creeperGlitch">
-  <div class="face">
-    <svg viewBox="0 0 8 8" shape-rendering="crispEdges">
-      <rect width="8" height="8" fill="#0d9e40"/>
-      <rect x="1" y="2" width="2" height="2" fill="#000"/>
-      <rect x="5" y="2" width="2" height="2" fill="#000"/>
-      <rect x="3" y="4" width="2" height="3" fill="#000"/>
-      <rect x="2" y="5" width="1" height="2" fill="#000"/>
-      <rect x="5" y="5" width="1" height="2" fill="#000"/>
-    </svg>
-  </div>
-  <div class="boomtxt">BOOM</div>
-</div>
-
+<div id="creeperGlitch"><div class="doomtxt">BOOM</div></div>
 <script>
-/* ===== SPLASH ===== */
-(function(){
-  var words = [['L','U','X'], ['M','O','D','S']];
-  var host = document.getElementById('splashWord');
-  var delay = 0;
-  words.forEach(function(w, wi){
-    var wrd = document.createElement('span');
-    wrd.className = 'wrd';
-    w.forEach(function(ch){
-      var s = document.createElement('span');
-      s.textContent = ch;
-      s.style.animationDelay = (delay * 0.07) + 's';
-      delay++;
-      wrd.appendChild(s);
-    });
-    host.appendChild(wrd);
-    if (wi === 0) { var sp = document.createElement('span'); sp.className = 'sp'; host.appendChild(sp); }
+const splashWord = document.getElementById('splashWord');
+'LUX MODS'.split(' ').forEach((w, wi) => {
+  const wrd = document.createElement('span'); wrd.className = 'wrd';
+  [...w].forEach((ch, i) => {
+    const s = document.createElement('span'); s.textContent = ch;
+    s.style.animationDelay = (wi * .45 + i * .05) + 's';
+    wrd.appendChild(s);
   });
-  setTimeout(function(){ document.getElementById('splash').classList.add('gone'); }, 2600);
-  setTimeout(function(){ var s = document.getElementById('splash'); if (s && s.parentNode) s.parentNode.removeChild(s); }, 3600);
-})();
-
-/* ===== MOD DATA ===== */
-var MODS = [
-  { name:'Lux Core Engine',   by:'luxwalls',      loader:'Fabric',    ver:'1.21.4',  dl:'14.2M', desc:'Performance core that turbocharges chunk loading, rendering, and tick scheduling across all dimensions.' },
-  { name:'Dynmap Reborn',     by:'CraftMapper',   loader:'Forge',     ver:'1.20.6',  dl:'9.8M',  desc:'Live browser map of your server — real-time player tracking, terrain render, and live chat bridge.' },
-  { name:'Create: Aerodynamics', by:'MachineWorks', loader:'NeoForge', ver:'1.21.1',  dl:'6.1M',  desc:'Expands Create with airships, wind turbines, and altitude-based physics for contraption builders.' },
-  { name:'Quilted Shaders',   by:'PixelSmith',    loader:'Quilt',     ver:'1.21.4',  dl:'4.4M',  desc:'Lightweight shader pipeline tuned for Quilt — soft shadows, volumetric light, near-zero FPS cost.' },
-  { name:'Iron Chests Plus',  by:'StorageKing',   loader:'Fabric',    ver:'1.20.1',  dl:'11.7M', desc:'Tiered chests from copper to netherite, with upgrade wands, hopper filters, and colorable lids.' },
-  { name:'Biomes of Lux',     by:'WorldWeaver',   loader:'NeoForge',   ver:'1.21.1',  dl:'5.9M',  desc:'48 handcrafted biomes with custom structures, ambient audio, and lore-driven villages.' },
-  { name:'Tinkers\' Rebuild', by:'ForgeFanatic',  loader:'Forge',     ver:'1.20.1',  dl:'8.3M',  desc:'Modular tools and smeltery mastery — craft alloys, cast parts, and forge god-tier gear.' },
-  { name:'Pocket Dimensions', by:'VoidWalker',    loader:'Quilt',     ver:'1.21.4',  dl:'3.2M',  desc:'Carry a dimension in your pocket. Build, store, and jump into personal micro-worlds anywhere.' },
-  { name:'Redstone Logic++',  by:'CircuitSage',   loader:'Fabric',    ver:'1.21.4',  dl:'7.6M',  desc:'Compact logic gates, wireless redstone links, and a logic-analyzer HUD for engineers.' },
-  { name:'Ender Storage 2',   by:'VoidWalker',    loader:'NeoForge',   ver:'1.21.1',  dl:'4.8M',  desc:'Color-coded ender chests and tanks shared across dimensions and servers.' },
-  { name:'Mobs of Myth',      by:'BeastTamer',    loader:'Forge',     ver:'1.20.6',  dl:'6.9M',  desc:'22 new mythic mobs with unique AI, boss arenas, and rare artifact drops.' },
-  { name:'Lux Menu Tweaks',   by:'luxwalls',      loader:'Quilt',     ver:'1.21.4',  dl:'2.1M',  desc:'Slicker inventory screens, drag-to-sort, and a mod menu that matches your clean theme.' }
-];
-
-/* ===== MOD GRID + SEARCH/FILTER ===== */
-var grid = document.getElementById('modsGrid');
-var heroSearch = document.getElementById('heroSearch');
-var activeLoader = 'all';
-
-function iconSvg(name){
-  var initials = name.replace(/[^A-Za-z ]/g,'').split(' ').slice(0,2).map(function(w){ return w.charAt(0); }).join('');
-  return '<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#22c55e" stroke-opacity=".7" stroke-width="2"/><text x="13" y="17.5" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="12" fill="#22c55e">' + initials + '</text></svg>';
+  splashWord.appendChild(wrd);
+  if (wi === 0) { const sp = document.createElement('span'); sp.className = 'sp'; splashWord.appendChild(sp); }
+});
+setTimeout(() => document.getElementById('splash').classList.add('gone'), 2300);
+const API = 'https://api.modrinth.com/v2';
+const LOADERS = ['fabric','forge','neoforge','quilt'];
+const state = { query:'', loader:'', cat:'all' };
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LIB = [];
+const libGrid = $('libGrid'), libMsg = $('libMsg');
+function libMatch(m){
+  if (state.loader && m.loader !== state.loader) return false;
+  if (state.cat !== 'all' && m.category !== state.cat) return false;
+  const q = state.query.toLowerCase();
+  if (!q) return true;
+  const hay = [m.name, m.author, m.description, m.loader, m.mc, m.category].concat(m.tags||[]).join(' ').toLowerCase();
+  return hay.includes(q);
 }
-
-function renderMods(){
-  var q = (heroSearch.value || '').trim().toLowerCase();
-  var list = MODS.filter(function(m){
-    var okLoader = (activeLoader === 'all') || (m.loader === activeLoader);
-    var okQuery = !q || m.name.toLowerCase().indexOf(q) !== -1 || m.by.toLowerCase().indexOf(q) !== -1 || m.desc.toLowerCase().indexOf(q) !== -1;
-    return okLoader && okQuery;
-  });
-  grid.innerHTML = '';
-  if (!list.length) {
-    grid.innerHTML = '<div class="no-results">No mods found — try a different search or loader.</div>';
-    return;
-  }
-  list.forEach(function(m){
-    var card = document.createElement('div');
-    card.className = 'mod-card';
-    card.innerHTML =
-      '<div class="mod-top"><div class="mod-icon">' + iconSvg(m.name) + '</div>' +
-      '<div><div class="mod-name">' + m.name + '</div><div class="mod-by">by <b>' + m.by + '</b></div></div></div>' +
-      '<div class="mod-desc">' + m.desc + '</div>' +
-      '<div class="mod-meta"><span class="pill loader">' + m.loader + '</span><span class="pill">MC ' + m.ver + '</span></div>' +
-      '<div class="mod-foot"><span class="dl">↓ <b>' + m.dl + '</b> downloads</span><button class="dl-btn">Get</button></div>';
-    grid.appendChild(card);
-  });
+function buildCatChips(){
+  const cats = ['all'].concat([...new Set(LIB.map(m => m.category).filter(Boolean))]);
+  const box = $('catChips');
+  box.innerHTML = cats.map(c => `<button class="chip${c===state.cat?' on':''}" data-cat="${esc(c)}">${c==='all'?'All':esc(c)}</button>`).join('');
 }
-renderMods();
-heroSearch.addEventListener('input', renderMods);
-
-document.getElementById('loaderChips').addEventListener('click', function(e){
-  var btn = e.target.closest('.chip');
-  if (!btn) return;
-  document.querySelectorAll('#loaderChips .chip').forEach(function(c){ c.classList.remove('on'); });
-  btn.classList.add('on');
-  activeLoader = btn.getAttribute('data-loader');
-  renderMods();
-});
-
-/* ===== MOD RELEASE TOAST ===== */
-setTimeout(function(){
-  var note = document.getElementById('modNote');
-  note.classList.add('show');
-  setTimeout(function(){ note.classList.replace('show','hide'); }, 8000);
-}, 4200);
-document.getElementById('noteClose').addEventListener('click', function(){
-  document.getElementById('modNote').classList.replace('show','hide');
-});
-
-/* ===== CREEPER GLITCH EASTER EGG ===== */
-var logo = document.getElementById('logo');
-var clicks = 0, timer = null;
-logo.addEventListener('click', function(){
-  clicks++;
-  clearTimeout(timer);
-  timer = setTimeout(function(){ clicks = 0; }, 700);
-  if (clicks >= 3) {
-    clicks = 0;
-    var g = document.getElementById('creeperGlitch');
-    g.classList.remove('on');
-    void g.offsetWidth;
-    g.classList.add('on');
-    setTimeout(function(){ g.classList.remove('on'); }, 1000);
+function renderLibrary(){
+  libGrid.innerHTML = '';
+  libMsg.style.display = 'none';
+  $('libCount').textContent = LIB.length ? LIB.length + (LIB.length===1?' mod':' mods') + ' in library' : '';
+  $('statLib').textContent = LIB.length;
+  if (!LIB.length) {
+    libMsg.textContent = 'Library is empty — upload a jar to mods/ and add it to mods.json.';
+    libMsg.style.display = 'block'; return;
   }
+  const shown = LIB.filter(libMatch);
+  if (!shown.length) {
+    libMsg.textContent = 'No library mods match — check the catalog below.';
+    libMsg.style.display = 'block'; return;
+  }
+  shown.forEach((m, i) => libGrid.insertAdjacentHTML('beforeend', `
+    <a class="mod-card" style="transition-delay:${Math.min(i*60,360)}ms" href="${esc(m.file)}" download>
+      <span class="own-tag">Hosted by Lux</span>
+      <div class="mod-top">
+        <img class="mod-icon" src="${esc(m.icon)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div><div class="mod-name">${esc(m.name)}</div><div class="mod-by">by <b>${esc(m.author)}</b> · ${esc(m.license)}</div></div>
+      </div>
+      <div class="mod-desc">${esc(m.description)}</div>
+      <div class="mod-tags">
+        <span class="tag">${esc(m.category||'mod')}</span><span class="tag">${esc(m.loader)}</span><span class="tag dim">MC ${esc(m.mc)}</span>
+      </div>
+      <div class="mod-foot">
+        <span class="mod-dl">${esc(m.size || 'jar')} <a href="${esc(m.source)}" target="_blank" rel="noopener" style="color:#7a8a7f;font-size:11px;text-decoration:none" onclick="event.stopPropagation()">· source ↗</a></span>
+        <span class="btn">Download ↓</span>
+      </div>
+    </a>`));
+  requestAnimationFrame(() => [...libGrid.children].forEach(el => el.classList.add('in')));
+}
+fetch('mods.json').then(r => { if(!r.ok) throw new Error('no mods.json'); return r.json(); })
+  .then(list => { LIB = Array.isArray(list) ? list : []; })
+  .catch(() => { LIB = []; })
+  .finally(() => { buildCatChips(); renderLibrary(); });
+const mState = { offset:0, limit:12, total:0, hits:[], loading:false };
+const grid = $('modsGrid'), msg = $('gridMsg'), loadMore = $('loadMore');
+function facets(loader){
+  const f = [["project_type:mod"]];
+  if (loader) f.push(["categories:" + loader]);
+  return encodeURIComponent(JSON.stringify(f));
+}
+function skeletons(){ grid.innerHTML=''; for(let i=0;i<8;i++) grid.insertAdjacentHTML('beforeend','<div class="skel"></div>'); }
+function cardHTML(h, i){
+  const loaders = (h.display_categories||[]).filter(c => LOADERS.includes(c));
+  const ver = h.versions && h.versions.length ? h.versions[h.versions.length-1] : '—';
+  return `<a class="mod-card" style="transition-delay:${Math.min(i*40,320)}ms" href="https://modrinth.com/project/${esc(h.slug)}" target="_blank" rel="noopener">
+    <div class="mod-top">
+      <img class="mod-icon" src="${esc(h.icon_url||'')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div><div class="mod-name">${esc(h.title)}</div><div class="mod-by">by <b>${esc(h.author)}</b></div></div>
+    </div>
+    <div class="mod-desc">${esc(h.description)}</div>
+    <div class="mod-tags">${loaders.map(l=>`<span class="tag">${esc(l)}</span>`).join('')}<span class="tag dim">MC ${esc(ver)}</span></div>
+    <div class="mod-foot">
+      <span class="mod-dl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>${fmt(h.downloads)}</span>
+      <span class="btn">View ↗</span>
+    </div>
+  </a>`;
+}
+async function fetchMods(append){
+  if (mState.loading) return;
+  mState.loading = true; msg.style.display='none'; msg.className='';
+  if (!append) { mState.offset = 0; skeletons(); loadMore.style.display='none'; }
+  try {
+    const url = API + '/search?query=' + encodeURIComponent(state.query) + '&limit=' + mState.limit + '&offset=' + mState.offset + '&index=downloads&facets=' + facets(state.loader);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('API ' + res.status);
+    const data = await res.json();
+    if (!append) grid.innerHTML = '';
+    mState.total = data.total_hits;
+    mState.hits = append ? mState.hits.concat(data.hits) : data.hits;
+    data.hits.forEach((h, i) => grid.insertAdjacentHTML('beforeend', cardHTML(h, i)));
+    requestAnimationFrame(() => [...grid.children].forEach(el => el.classList.add('in')));
+    $('statMods').textContent = fmt(mState.total);
+    $('statAuthors').textContent = new Set(mState.hits.map(h => h.author)).size;
+    loadMore.style.display = mState.hits.length < mState.total ? 'block' : 'none';
+    if (!mState.hits.length) { msg.textContent = 'No catalog results — try another search or loader.'; msg.style.display='block'; }
+  } catch (e) {
+    grid.innerHTML = '';
+    msg.textContent = 'Could not reach the Modrinth API. Check your connection and retry.';
+    msg.className = 'error'; msg.style.display = 'block';
+  } finally { mState.loading = false; }
+}
+let debounce;
+$('heroSearch').addEventListener('input', e => {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => { state.query = e.target.value.trim(); renderLibrary(); fetchMods(false); }, 350);
 });
-
-/* ===== REVEAL ON SCROLL ===== */
-var obs = new IntersectionObserver(function(entries){
-  entries.forEach(function(en){
-    if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
-  });
-}, { threshold:0.15 });
-document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+$('loaderChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  document.querySelectorAll('#loaderChips .chip').forEach(c => c.classList.remove('on'));
+  chip.classList.add('on');
+  state.loader = chip.dataset.loader;
+  renderLibrary();
+  fetchMods(false);
+});
+$('catChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  document.querySelectorAll('#catChips .chip').forEach(c => c.classList.remove('on'));
+  chip.classList.add('on');
+  state.cat = chip.dataset.cat;
+  renderLibrary();
+});
+loadMore.addEventListener('click', () => { mState.offset += mState.limit; fetchMods(true); });
+function toast(tag, title, sub, img, slug){
+  $('noteTag').textContent = tag; $('noteTitle').textContent = title; $('noteSub').textContent = sub;
+  $('noteImg').src = img || '';
+  const note = $('modNote');
+  note.className = 'show';
+  note.onclick = e => { if (e.target.id !== 'noteClose' && slug) window.open('https://modrinth.com/project/' + slug, '_blank'); };
+  clearTimeout(note._t); note._t = setTimeout(() => { note.className = 'hide'; }, 8000);
+}
+$('noteClose').addEventListener('click', e => { e.stopPropagation(); $('modNote').className = 'hide'; });
+let clicks = 0, clickT;
+$('logo').addEventListener('click', () => {
+  clicks++; clearTimeout(clickT); clickT = setTimeout(() => clicks = 0, 900);
+  if (clicks >= 3) { clicks = 0; const g = $('creeperGlitch'); g.classList.add('on'); setTimeout(() => g.classList.remove('on'), 950); }
+});
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); }), { threshold:.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+fetchMods(false);
 </script>
 </body>
 </html>
