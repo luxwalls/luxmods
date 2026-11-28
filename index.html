@@ -123,11 +123,22 @@ footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;fo
 footer b{color:#fff;font-weight:600}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
 .reveal.in{opacity:1;transform:none}
-/* ===== EMERALD ORE FLOATING BUTTON ===== */
-#oreFab{position:fixed;right:0;top:50%;margin-top:-28px;z-index:300;width:56px;height:56px;display:grid;place-items:center;cursor:pointer;border:none;background:none;padding:0;transform:translateX(150%);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
-#oreFab.in{transform:translateX(0)}
+/* ===== PLAY CARD (teaser - slides in first) ===== */
+#playCard{position:fixed;right:0;top:50%;margin-top:-31px;z-index:300;cursor:pointer;padding:14px 22px 14px 18px;border-radius:14px 0 0 14px;background:rgba(8,14,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-right:none;box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7);transform:translateX(calc(100% + 24px));transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .55s ease}
+#playCard.in{transform:translateX(0)}
+#playCard.gone{opacity:0;transform:translateX(46px) scale(.5)}
+#playCard .pc-head{display:flex;align-items:center;gap:12px}
+#playCard .pc-dot{width:10px;height:10px;border-radius:50%;background:var(--mc);box-shadow:var(--mc-glow);animation:pulse 1.6s infinite;flex:none}
+#playCard .pc-title{font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
+#playCard .pc-sub{font-size:11px;color:var(--dim);margin-top:2px;white-space:nowrap}
+/* ===== EMERALD ORE (magic-transformed final form, stays until refresh) ===== */
+#oreFab{position:fixed;right:0;top:50%;margin-top:-28px;z-index:300;width:56px;height:56px;display:grid;place-items:center;cursor:pointer;border:none;background:none;padding:0;opacity:0;transform:translateX(120%) scale(.3);pointer-events:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .5s ease}
+#oreFab.in{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
 #oreFab canvas{width:48px;height:48px;image-rendering:pixelated;border-radius:9px;box-shadow:var(--mc-glow),0 6px 18px rgba(0,0,0,.65);transition:transform .25s}
 #oreFab:hover canvas{transform:scale(1.1)}
+/* magic sparkles */
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--mc);box-shadow:0 0 8px rgba(34,197,94,.8),0 0 14px rgba(34,197,94,.5);pointer-events:none;z-index:350;opacity:1;animation:sparkFly .75s ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 #oreMenu{position:fixed;right:64px;top:50%;z-index:300;width:210px;max-width:calc(100vw - 80px);transform:translateY(-50%) translateX(14px);opacity:0;pointer-events:none;background:rgba(8,14,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-radius:14px;padding:12px;box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.3,1)}
 #oreMenu.open{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
 #oreMenu .om-title{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 4px 9px}
@@ -158,6 +169,7 @@ footer b{color:#fff;font-weight:600}
   .stats{gap:14px 32px}
   #oreFab{top:46%}
   #oreMenu{top:46%}
+  #playCard{top:46%}
 }
 </style>
 </head>
@@ -244,9 +256,18 @@ footer b{color:#fff;font-weight:600}
   </div>
 </section>
 <footer><b>LUX MODS</b> · curated library + live catalog · © 2026 Lux Walls</footer>
+<div id="playCard" role="button" aria-label="Play MC in browser">
+  <div class="pc-head">
+    <span class="pc-dot"></span>
+    <div>
+      <div class="pc-title">Play MC in browser</div>
+      <div class="pc-sub">Official server + free guest mode</div>
+    </div>
+  </div>
+</div>
 <button id="oreFab" aria-label="Play MC in browser"><canvas id="oreCanvas" width="8" height="8"></canvas></button>
 <div id="oreMenu">
-  <button id="oreClose" aria-label="Dismiss">×</button>
+  <button id="oreClose" aria-label="Close">×</button>
   <div class="om-title">Play MC in browser</div>
   <a class="om-main" href="play.html">Official Server ↗</a>
   <a class="om-alt" href="guest.html">Guest — free, no account</a>
@@ -276,76 +297,6 @@ const state = { query:'', loader:'', cat:'all' };
 const $ = id => document.getElementById(id);
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ===== EMERALD ORE BUTTON (pixel art drawn on canvas - no image files) ===== */
-(function drawOre(){
-  const cv = $('oreCanvas'); if (!cv) return;
-  const ctx = cv.getContext('2d');
-  const pat = [
-    'SSSSSESS',
-    'SSSEESSS',
-    'SSSSSSSS',
-    'SSEESSSS',
-    'SEESSSSE',
-    'SSSSSSES',
-    'SSEESSSS',
-    'SSSSEEES'
-  ];
-  const stones = ['#7d7d7d','#8a8a8a','#727272'];
-  for (let y = 0; y < 8; y++) {
-    for (let x = 0; x < 8; x++) {
-      if (pat[y][x] === 'E') {
-        ctx.fillStyle = '#17dd62';
-        ctx.fillRect(x, y, 1, 1);
-        if (x + 1 < 8 && pat[y][x+1] !== 'E') { ctx.fillStyle = '#0aa64a'; ctx.fillRect(x+.7, y+.7, .3, .3); }
-      } else {
-        ctx.fillStyle = stones[(x*3 + y*5) % 3];
-        ctx.fillRect(x, y, 1, 1);
-      }
-    }
-  }
-})();
-const oreFab = $('oreFab'), oreMenu = $('oreMenu');
-let slideSfxPlayed = false;
-function slideSfx(){
-  try{
-    const ac = ensureAudio(); if(!ac || ac.state!=='running') return;
-    const t = ac.currentTime;
-    const src = ac.createBufferSource(); src.buffer = noiseBuffer(ac,false);
-    const f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
-    f.frequency.setValueAtTime(320, t);
-    f.frequency.exponentialRampToValueAtTime(2600, t+.3);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(.14, t+.07);
-    g.gain.exponentialRampToValueAtTime(.0001, t+.36);
-    src.connect(f); f.connect(g); g.connect(ac.destination);
-    src.start(t); src.stop(t+.42);
-    slideSfxPlayed = true;
-  }catch(e){}
-}
-let oreDismissed = false;
-try{ oreDismissed = sessionStorage.getItem('oreDismissed') === '1'; }catch(e){}
-if (!oreDismissed) {
-  setTimeout(() => { oreFab.classList.add('in'); slideSfx(); }, 3400);
-}
-oreFab.addEventListener('click', () => {
-  oreMenu.classList.toggle('open');
-  sfxTick();
-});
-$('oreClose').addEventListener('click', e => {
-  e.stopPropagation();
-  oreMenu.classList.remove('open');
-  oreFab.classList.remove('in');
-  try{ sessionStorage.setItem('oreDismissed','1'); }catch(err){}
-});
-document.addEventListener('click', e => {
-  if (!e.target.closest('#oreFab') && !e.target.closest('#oreMenu')) oreMenu.classList.remove('open');
-});
-document.addEventListener('pointerdown', function oreSfxOnFirstTap(){
-  if (slideSfxPlayed || !oreFab.classList.contains('in')) return;
-  const ac = ensureAudio();
-  if (ac) ac.resume().then(() => { if(!slideSfxPlayed) slideSfx(); }).catch(()=>{});
-}, { once:true });
 /* ===== AUDIO ENGINE (fully synthesized - no files, no copyright) ===== */
 let AC=null, ambGain=null, ambOn=false, ambBuilt=false, chirpT=null;
 function ensureAudio(){
@@ -360,7 +311,7 @@ function noiseBuffer(ac, brown){
     let last = 0;
     for(let i=0;i<len;i++){ const w = Math.random()*2-1; last = (last + .02*w) / 1.02; d[i] = last * 3.5; }
   } else {
-    for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+    for(leti=0;i<len;i++) d[i] = Math.random()*2-1;
   }
   return buf;
 }
@@ -464,6 +415,118 @@ async function sfxDownload(){
     o2.start(t); o2.stop(t+.65);
   }catch(e){}
 }
+/* ===== PLAY CARD -> MAGIC ORE TRANSFORM ===== */
+(function drawOre(){
+  const cv = $('oreCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const pat = [
+    'SSSSSESS',
+    'SSSEESSS',
+    'SSSSSSSS',
+    'SSEESSSS',
+    'SEESSSSE',
+    'SSSSSSES',
+    'SSEESSSS',
+    'SSSSEEES'
+  ];
+  const stones = ['#7d7d7d','#8a8a8a','#727272'];
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      if (pat[y][x] === 'E') {
+        ctx.fillStyle = '#17dd62';
+        ctx.fillRect(x, y, 1, 1);
+        if (x + 1 < 8 && pat[y][x+1] !== 'E') { ctx.fillStyle = '#0aa64a'; ctx.fillRect(x+.7, y+.7, .3, .3); }
+      } else {
+        ctx.fillStyle = stones[(x*3 + y*5) % 3];
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+})();
+const playCard = $('playCard'), oreFab = $('oreFab'), oreMenu = $('oreMenu');
+let morphed = false, morphT = null;
+function slideSfx(){
+  try{
+    const ac = ensureAudio(); if(!ac || ac.state!=='running') return;
+    const t = ac.currentTime;
+    const src = ac.createBufferSource(); src.buffer = noiseBuffer(ac,false);
+    const f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
+    f.frequency.setValueAtTime(320, t);
+    f.frequency.exponentialRampToValueAtTime(2600, t+.3);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.14, t+.07);
+    g.gain.exponentialRampToValueAtTime(.0001, t+.36);
+    src.connect(f); f.connect(g); g.connect(ac.destination);
+    src.start(t); src.stop(t+.42);
+  }catch(e){}
+}
+function magicSfx(){
+  try{
+    const ac = ensureAudio(); if(!ac || ac.state!=='running') return;
+    const t = ac.currentTime;
+    [660, 880, 1320, 1760].forEach((f, i) => {
+      const s = t + i * .07;
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(f, s);
+      g.gain.setValueAtTime(0, s);
+      g.gain.linearRampToValueAtTime(.09, s + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, s + .45);
+      o.connect(g); g.connect(ac.destination);
+      o.start(s); o.stop(s + .5);
+    });
+  }catch(e){}
+}
+function spawnSparkles(x, y){
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 20 + Math.random() * 36;
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    s.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+    s.style.animationDelay = (Math.random() * .12) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 950);
+  }
+}
+function morphToOre(){
+  if (morphed) return;
+  morphed = true;
+  clearTimeout(morphT);
+  magicSfx();
+  const r = oreFab.getBoundingClientRect();
+  spawnSparkles(r.left + r.width / 2, r.top + r.height / 2);
+  playCard.classList.remove('in');
+  playCard.classList.add('gone');
+  setTimeout(() => { playCard.style.display = 'none'; }, 650);
+  setTimeout(() => { oreFab.classList.add('in'); }, 180);
+}
+setTimeout(() => {
+  playCard.classList.add('in');
+  slideSfx();
+  morphT = setTimeout(morphToOre, 5000);
+}, 3400);
+playCard.addEventListener('pointerenter', morphToOre);
+playCard.addEventListener('click', morphToOre);
+oreFab.addEventListener('click', () => {
+  oreMenu.classList.toggle('open');
+  sfxTick();
+});
+$('oreClose').addEventListener('click', e => {
+  e.stopPropagation();
+  oreMenu.classList.remove('open');
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#oreFab') && !e.target.closest('#oreMenu') && !e.target.closest('#playCard')) oreMenu.classList.remove('open');
+});
+document.addEventListener('pointerdown', function sfxOnFirstTap(){
+  if (morphed) return;
+  const ac = ensureAudio();
+  if (ac) ac.resume().then(() => { if(!morphed) slideSfx(); }).catch(()=>{});
+}, { once:true });
 document.addEventListener('click', e => {
   if(e.target.closest('#soundBtn')) return;
   if(e.target.closest('.dl-btn')){ sfxDownload(); return; }
