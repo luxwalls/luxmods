@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest Arcade — Play Minecraft-style Free, No Account | Lux Mods</title>
+<meta name="description" content="Free guest mode: play a full Minecraft-style survival game with just a username. No account, no card, no download links to paid games. Powered by Luanti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --glass:rgba(10,10,12,.55); --stroke:rgba(255,255,255,.12);
+  --txt:#f2f2f5; --dim:#9a9aa5;
+  --glow-s:0 0 12px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.18);
+  --glow-l:0 0 18px rgba(255,255,255,.45),0 0 60px rgba(255,255,255,.25);
+  --mc:#22c55e; --mc-dark:#052e16;
+  --mc-glow:0 0 16px rgba(34,197,94,.5),0 0 50px rgba(34,197,94,.25);
+  --danger:#ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--mc)}
+.back{position:fixed;top:18px;left:18px;z-index:50;color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--stroke);background:rgba(0,0,0,.35);backdrop-filter:blur(16px);transition:color .3s,border-color .3s}
+.back:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.wrap{max-width:760px;margin:0 auto;padding:110px 22px 80px}
+h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(34px,7vw,64px);letter-spacing:.08em;color:#fff;text-shadow:var(--glow-l);text-align:center}
+h1 em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
+.sub{margin-top:14px;color:var(--dim);font-size:clamp(14px,2.4vw,17px);text-align:center;line-height:1.6}
+.guest-box{margin:34px auto 0;max-width:520px;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 22px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-radius:16px;box-shadow:var(--mc-glow)}
+.guest-box .txt{flex:1;min-width:0;font-family:'Courier New',monospace;font-weight:800;font-size:clamp(15px,3vw,19px);color:#fff;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guest-box button{flex:none;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#030904;background:var(--mc);border:none;border-radius:10px;cursor:pointer;padding:10px 16px;box-shadow:var(--mc-glow);transition:transform .25s}
+.guest-box button:hover{transform:translateY(-1px)}
+.copied{color:var(--mc)!important}
+.steps{margin-top:44px;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:16px;padding:20px 22px}
+.step .num{font-family:'Cinzel',serif;font-weight:900;font-size:24px;color:var(--mc);text-shadow:var(--mc-glow);flex:none}
+.step h3{font-size:15px;font-weight:800;color:#fff}
+.step p{margin-top:6px;font-size:13px;color:var(--dim);line-height:1.65}
+.step a{color:var(--mc);text-decoration:none;font-weight:600}
+.step a:hover{text-decoration:underline}
+.step code{font-family:'Courier New',monospace;color:var(--mc);background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);border-radius:6px;padding:2px 7px;font-size:12px}
+.wake{margin-top:30px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.35);border-radius:16px;padding:18px 22px;font-size:13px;color:var(--dim);line-height:1.7}
+.wake b{color:#fff}
+.note{margin-top:22px;font-size:12px;color:var(--dim);line-height:1.7;text-align:center;max-width:560px;margin-left:auto;margin-right:auto}
+.note b{color:#fff}
+footer{border-top:1px solid var(--stroke);padding:30px 20px;text-align:center;font-size:12px;color:var(--dim)}
+footer b{color:#fff;font-weight:60
+0;font-weight:600}
+footer a{color:var(--mc);text-decoration:none}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">&larr; Lux Mods</a>
+<div class="wrap">
+  <h1>GUEST <em>ARCADE</em></h1>
+  <p class="sub">Play a full Minecraft-style survival game right now — just pick a username. No account, no card, no login. Free and open source.</p>
+
+  <div class="guest-box">
+    <span class="txt">your-land.de</span>
+    <button type="button" data-copy="your-land.de">Copy</button>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="num">01</div><div>
+      <h3>Get the free Luanti app</h3>
+      <p>Download Luanti from <a href="https://www.luanti.org" target="_blank" rel="noopener">luanti.org</a> — free, open source, no signup. Windows, Mac, Linux, and <b style="color:#fff">Android</b> (sorry iPhone — not supported).</p>
+    </div></div>
+    <div class="step"><div class="num">02</div><div>
+      <h3>Install the game "Mineclonia"</h3>
+      <p>Open Luanti → <b style="color:#fff">Content → Browse Games</b> → search <code>Mineclonia</code> → Install. It's the most Minecraft-like game for Luanti — survival, crafting, mobs, villages, Nether.</p>
+    </div></div>
+    <div class="step"><div class="num">03</div><div>
+      <h3>Join with just a name</h3>
+      <p>Tab <b style="color:#fff">Join Game</b> → <b style="color:#fff">Paste address</b> → enter <code>your-land.de</code> → pick any username → Connect. You're in — that's the whole login.</p>
+    </div></div>
+  </div>
+
+  <div class="wake"><b>Pick any server you like:</b> <code>your-land.de</code> is a big friendly community server. For more, open <a href="https://servers.luanti.org/" target="_blank" rel="noopener" style="color:var(--mc);font-weight:600">servers.luanti.org</a> and look for servers tagged <code>mineclonia</code> or <code>voxelibre</code> — every one joins with username-only.</p></div>
+  <p class="note"><b>What this is:</b> Luanti + Mineclonia is a free, open-source Minecraft-style game made by the community — it looks and plays like Minecraft (survival, crafting, mobs) but is its own legal project. It is <b>not</b> Minecraft and can't join Minecraft servers. For real Minecraft, use the <a href="play.html">official server page</a>.</p>
+</div>
+<footer><b>LUX MODS</b> · guest arcade · powered by <a href="https://www.luanti.org" target="_blank" rel="noopener">Luanti</a> (free &amp; open source)</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) {}
+    const old = 'Copy';
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+  });
+});
+</script>
+</body>
+</html>
