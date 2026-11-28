@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lux Web — Play Minecraft in Your Browser | Lux Mods</title>
-<meta name="description" content="Lux Web by Lux Mods — play Minecraft right in your browser. No download, no launcher. Built on the open-source Prismarine Web Client.">
+<title>Lux Server — Official Lux Mods Minecraft Server</title>
+<meta name="description" content="Join the official Lux Mods Minecraft server, hosted free on Aternos. Java Edition. Play with the community.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
@@ -21,24 +21,28 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--mc)}
-.hero{min-height:100dvh;display:grid;place-items:center;text-align:center;position:relative;padding:90px 20px 60px;background:radial-gradient(60% 40% at 50% 8%,rgba(34,197,94,.10),transparent 70%),radial-gradient(45% 35% at 85% 85%,rgba(255,255,255,.06),transparent 70%),#000}
 .back{position:fixed;top:18px;left:18px;z-index:50;color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--stroke);background:rgba(0,0,0,.35);backdrop-filter:blur(16px);transition:color .3s,border-color .3s}
 .back:hover{color:#fff;border-color:rgba(255,255,255,.3)}
-h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(38px,9vw,96px);letter-spacing:.08em;color:#fff;text-shadow:var(--glow-l)}
+.wrap{max-width:760px;margin:0 auto;padding:110px 22px 80px}
+h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(34px,7vw,64px);letter-spacing:.08em;color:#fff;text-shadow:var(--glow-l);text-align:center}
 h1 em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
-.sub{margin-top:18px;color:var(--dim);font-size:clamp(14px,2.6vw,18px);max-width:640px;margin-left:auto;margin-right:auto;line-height:1.6}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#030904;background:var(--mc);border:none;border-radius:12px;cursor:pointer;padding:16px 34px;text-decoration:none;box-shadow:var(--mc-glow);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s;margin-top:34px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(34,197,94,.65),0 0 60px rgba(34,197,94,.35)}
-.note{margin-top:26px;font-size:12px;color:var(--dim);max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.sub{margin-top:14px;color:var(--dim);font-size:clamp(14px,2.4vw,17px);text-align:center;line-height:1.6}
+.ip-box{margin:34px auto 0;max-width:520px;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 22px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-radius:16px;box-shadow:var(--mc-glow)}
+.ip-box .ip{flex:1;min-width:0;font-family:'Courier New',monospace;font-weight:800;font-size:clamp(15px,3vw,19px);color:#fff;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip-box button{flex:none;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#030904;background:var(--mc);border:none;border-radius:10px;cursor:pointer;padding:10px 16px;box-shadow:var(--mc-glow);transition:transform .25s}
+.ip-box button:hover{transform:translateY(-1px)}
+.copied{color:var(--mc)!important}
+.steps{margin-top:44px;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:16px;padding:20px 22px}
+.step .num{font-family:'Cinzel',serif;font-weight:900;font-size:24px;color:var(--mc);text-shadow:var(--mc-glow);flex:none}
+.step h3{font-size:15px;font-weight:800;color:#fff}
+.step p{margin-top:6px;font-size:13px;color:var(--dim);line-height:1.65}
+.step a{color:var(--mc);text-decoration:none;font-weight:600}
+.step a:hover{text-decoration:underline}
+.wake{margin-top:30px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.35);border-radius:16px;padding:18px 22px;font-size:13px;color:var(--dim);line-height:1.7}
+.wake b{color:#fff}
+.note{margin-top:22px;font-size:12px;color:var(--dim);line-height:1.7;text-align:center;max-width:560px;margin-left:auto;margin-right:auto}
 .note b{color:#fff}
-.panel{margin-top:40px;max-width:640px;margin-left:auto;margin-right:auto;text-align:left;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:18px;padding:24px 28px;display:none}
-.panel.show{display:block}
-.panel h3{font-family:'Cinzel',serif;font-size:16px;letter-spacing:.12em;color:#fff;margin-bottom:12px}
-.panel p{font-size:13px;color:var(--dim);line-height:1.7}
-.panel code{font-family:'Courier New',monospace;color:var(--mc);background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);border-radius:6px;padding:2px 7px;font-size:12px}
-.game-frame{display:none;position:fixed;inset:0;z-index:100;background:#000}
-.game-frame iframe{width:100%;height:100%;border:none}
-.game-close{position:absolute;top:14px;right:14px;z-index:110;background:rgba(0,0,0,.6);color:#fff;border:1px solid var(--stroke);border-radius:10px;font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;cursor:pointer;backdrop-filter:blur(16px)}
 footer{border-top:1px solid var(--stroke);padding:30px 20px;text-align:center;font-size:12px;color:var(--dim)}
 footer b{color:#fff;font-weight:600}
 footer a{color:var(--mc);text-decoration:none}
@@ -46,53 +50,62 @@ footer a{color:var(--mc);text-decoration:none}
 </head>
 <body>
 <a class="back" href="index.html">&larr; Lux Mods</a>
-<header class="hero">
-  <div>
-    <h1>LUX <em>WEB</em></h1>
-    <p class="sub">Minecraft in your browser. No download, no launcher — connect to any Minecraft server and play. A Lux Mods project, built on the open-source Prismarine Web Client.</p>
-    <button class="btn" id="playBtn">Play Now</button>
-    <div class="panel" id="setupPanel">
-      <h3>ALMOST THERE</h3>
-      <p>The game server isn't connected yet. Once the Lux Web client is deployed (free Render/Koyeb tier from the <code>luxwalls/prismarine-web-client</code> repo), paste its public URL into <code>GAME_URL</code> at the top of this file's script — the Play button will work instantly.</p>
-    </div>
-    <p class="note"><b>Heads up:</b> you need an official Minecraft account to join servers — this is a legal web client, not a cracked one. Desktop Chrome or Firefox recommended.</p>
+<div class="wrap">
+  <h1>LUX <em>SERVER</em></h1>
+  <p class="sub">The official Lux Mods Minecraft server. Java Edition, free, community-run — hosted on Aternos.</p>
+
+  <div class="ip-box">
+    <span class="ip" id="ipText">Server coming soon</span>
+    <button id="copyBtn" type="button">Copy IP</button>
   </div>
-</header>
-<div class="game-frame" id="gameFrame">
-  <button class="game-close" id="gameClose">Exit Game</button>
-  <iframe id="gameIframe" src="" allow="fullscreen; gamepad; clipboard-write" allowfullscreen></iframe>
+
+  <div class="steps">
+    <div class="step"><div class="num">01</div><div>
+      <h3>Wake the server (if it's sleeping)</h3>
+      <p>Free hosting sleeps when empty. Open the <a id="wakeLink" href="https://aternos.org" target="_blank" rel="noopener">Aternos panel</a>, click the big <b style="color:#fff">▶ Start</b> button, and wait ~1–2 min. It stays on while people play.</p>
+    </div></div>
+    <div class="step"><div class="num">02</div><div>
+      <h3>Open Minecraft Java Edition</h3>
+      <p>Launch the official Minecraft launcher. You'll need a Microsoft/Minecraft account — the same one you use for normal Minecraft.</p>
+    </div></div>
+    <div class="step"><div class="num">03</div><div>
+      <h3>Multiplayer → Add Server</h3>
+      <p>Paste the IP above into the server address field. Join, and you're in.</p>
+    </div></div>
+  </div>
+
+  <div class="wake"><b>Heads up:</b> this is a free Aternos server — if nobody is online, it goes to sleep. Give it a minute to wake up, then connect. First load after wake can take a moment.</div>
+  <p class="note"><b>Note:</b> Minecraft is a paid game by Mojang/Microsoft — you need an official account to join any server, including this one. Lux Mods hosts the server; it doesn't provide game accounts.</p>
 </div>
-<footer><b>LUX WEB</b> · a Lux Mods project · built on <a href="https://github.com/PrismarineJS/prismarine-web-client" target="_blank" rel="noopener">Prismarine Web Client</a> (MIT, PrismarineJS) · <a href="https://github.com/luxwalls/prismarine-web-client" target="_blank" rel="noopener">source</a></footer>
+<footer><b>LUX MODS</b> · official community server · free hosting by <a href="https://aternos.org" target="_blank" rel="noopener">Aternos</a></footer>
 <script>
 /* ============================================================
-   Lux Web — game URL
-   Deploy luxwalls/prismarine-web-client (Render/Koyeb free tier,
-   render.yaml included in that repo), then paste the public URL
-   here, e.g. const GAME_URL = 'https://lux-web.onrender.com';
+   Lux Server config — set these two values and you're done:
+   1. Create a free server at https://aternos.org (no card, ~2 min)
+   2. Put its address here, e.g. 'luxmods.aternos.me'
    ============================================================ */
-const GAME_URL = '';
+const SERVER_IP = '';           // e.g. 'luxmods.aternos.me'
+const ATERNOS_PANEL = '';       // e.g. 'https://luxmods.aternos.org' (your panel link)
 
-const playBtn = document.getElementById('playBtn');
-const frame = document.getElementById('gameFrame');
-const iframe = document.getElementById('gameIframe');
-if (!GAME_URL) {
-  document.getElementById('setupPanel').classList.add('show');
+const ipText = document.getElementById('ipText');
+const copyBtn = document.getElementById('copyBtn');
+if (SERVER_IP) {
+  ipText.textContent = SERVER_IP;
+  document.getElementById('wakeLink').href = ATERNOS_PANEL || 'https://aternos.org';
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(SERVER_IP); } catch (e) {}
+    const old = copyBtn.textContent;
+    copyBtn.textContent = 'Copied ✓';
+    copyBtn.classList.add('copied');
+    setTimeout(() => { copyBtn.textContent = old; copyBtn.classList.remove('copied'); }, 1600);
+  });
+} else {
+  ipText.textContent = 'Server IP coming soon — being set up';
+  copyBtn.disabled = true;
+  copyBtn.style.opacity = '.5';
+  copyBtn.style.cursor = 'wait';
+  copyBtn.addEventListener('click', () => {});
 }
-playBtn.addEventListener('click', () => {
-  if (!GAME_URL) {
-    document.getElementById('setupPanel').classList.add('show');
-    document.getElementById('setupPanel').scrollIntoView({ behavior: 'smooth' });
-    return;
-  }
-  iframe.src = GAME_URL;
-  frame.style.display = 'block';
-  document.body.style.overflow = 'hidden';
-});
-document.getElementById('gameClose').addEventListener('click', () => {
-  frame.style.display = 'none';
-  iframe.src = '';
-  document.body.style.overflow = '';
-});
 </script>
 </body>
 </html>
