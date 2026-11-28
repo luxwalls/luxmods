@@ -95,7 +95,7 @@ section{padding:clamp(64px,10vw,110px) clamp(16px,4vw,42px);max-width:1200px;mar
 .mod-dl{font-size:12px;font-weight:800;color:#fff}
 .mod-dl svg{vertical-align:-2px;margin-right:4px;opacity:.7}
 .mod-foot .btn{padding:8px 14px;font-size:11px}
-.own-tag{position:absolute;top:14px;right:14px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#030904;background:var(--mc);border-radius:999px;padding:3px 9px;box-shadow:var(--mc-glow)}
+.own-tag{position:absolute;top:10px;right:10px;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#030904;background:var(--mc);border-radius:999px;padding:2px 7px;box-shadow:var(--mc-glow);pointer-events:none}
 .skel{background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:18px;border:1px solid var(--stroke);min-height:220px}
 @keyframes shimmer{to{background-position:-200% 0}}
 #gridMsg,#libMsg{text-align:center;color:var(--dim);font-size:14px;padding:40px 0;display:none}
@@ -122,22 +122,21 @@ section{padding:clamp(64px,10vw,110px) clamp(16px,4vw,42px);max-width:1200px;mar
 footer{border-top:1px solid var(--stroke);padding:34px 20px;text-align:center;font-size:12px;color:var(--dim)}
 footer b{color:#fff;font-weight:600}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
-
 .reveal.in{opacity:1;transform:none}
-#playSlide{position:fixed;right:0;bottom:120px;z-index:300;max-width:min(340px,calc(100vw - 20px));transform:translateX(calc(100% + 24px));transition:transform .7s cubic-bezier(.2,.8,.3,1);cursor:pointer;padding:16px 20px 16px 18px;border-radius:16px 0 0 16px;background:rgba(8,14,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-right:none;box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7)}
-#playSlide.in{transform:translateX(0)}
-#playSlide .ps-head{display:flex;align-items:center;gap:12px}
-#playSlide .ps-dot{width:10px;height:10px;border-radius:50%;background:var(--mc);box-shadow:var(--mc-glow);animation:pulse 1.6s infinite;flex:none}
-#playSlide .ps-title{font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
-#playSlide .ps-sub{font-size:11px;color:var(--dim);margin-top:2px;white-space:nowrap}
-#playSlide .ps-opts{display:none;margin-top:12px;flex-direction:column;gap:8px}
-#playSlide.open .ps-opts{display:flex}
-#playSlide .ps-opts a{display:block;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:center;border-radius:10px;padding:10px 14px;transition:transform .25s}
-#playSlide .ps-opts a:hover{transform:translateY(-1px)}
-#playSlide .ps-opts a.ps-main{color:#030904;background:var(--mc);box-shadow:var(--mc-glow)}
-#playSlide .ps-opts a.ps-alt{color:var(--mc);border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
-#playSlide .ps-close{position:absolute;top:4px;right:8px;background:none;border:none;color:#7a8a7f;font-size:16px;cursor:pointer;padding:4px;line-height:1}
-#playSlide .ps-close:hover{color:#fff}
+/* ===== EMERALD ORE FLOATING BUTTON ===== */
+#oreFab{position:fixed;right:0;top:50%;margin-top:-28px;z-index:300;width:56px;height:56px;display:grid;place-items:center;cursor:pointer;border:none;background:none;padding:0;transform:translateX(150%);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+#oreFab.in{transform:translateX(0)}
+#oreFab canvas{width:48px;height:48px;image-rendering:pixelated;border-radius:9px;box-shadow:var(--mc-glow),0 6px 18px rgba(0,0,0,.65);transition:transform .25s}
+#oreFab:hover canvas{transform:scale(1.1)}
+#oreMenu{position:fixed;right:64px;top:50%;z-index:300;width:210px;max-width:calc(100vw - 80px);transform:translateY(-50%) translateX(14px);opacity:0;pointer-events:none;background:rgba(8,14,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);border-radius:14px;padding:12px;box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.3,1)}
+#oreMenu.open{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}
+#oreMenu .om-title{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 4px 9px}
+#oreMenu a{display:block;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-align:center;border-radius:9px;padding:10px 12px;transition:transform .2s}
+#oreMenu a:hover{transform:translateY(-1px)}
+#oreMenu a.om-main{color:#030904;background:var(--mc);box-shadow:var(--mc-glow)}
+#oreMenu a.om-alt{color:var(--mc);border:1px solid rgba(34,197,94,.4);background:rgba(34,197,94,.08);margin-top:7px}
+#oreClose{position:absolute;top:2px;right:6px;background:none;border:none;color:#7a8a7f;font-size:15px;cursor:pointer;padding:4px;line-height:1}
+#oreClose:hover{color:#fff}
 #modNote{position:fixed;bottom:20px;left:20px;right:20px;margin-left:auto;z-index:250;max-width:380px;display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px 14px;border-radius:16px;background:rgba(8,14,10,.92);backdrop-filter:blur(16px);border:1px solid rgba(34,197,94,.4);box-shadow:var(--mc-glow),0 20px 50px rgba(0,0,0,.7);opacity:0;transform:translateY(120%);transition:transform .6s cubic-bezier(.2,.8,.3,1),opacity .6s}
 #modNote.show{opacity:1;transform:translateY(0)}
 #modNote.hide{opacity:0;transform:translateY(120%);pointer-events:none}
@@ -157,7 +156,8 @@ footer b{color:#fff;font-weight:600}
 @media(max-width:640px){
   .nav-links a:not(.btn){display:none}
   .stats{gap:14px 32px}
-  #playSlide{bottom:90px}
+  #oreFab{top:46%}
+  #oreMenu{top:46%}
 }
 </style>
 </head>
@@ -168,7 +168,7 @@ footer b{color:#fff;font-weight:600}
   <div class="splash-credit">minecraft mod hosting</div>
 </div></div>
 <nav>
-  <div class="logo" id="logo">LUX<em>_MODS_</em></div>
+  <div class="logo" id="logo">LUX <em>MODS</em></div>
   <div class="nav-links">
     <a href="#library">Library</a><a href="#mods">Catalog</a><a href="#loaders">Loaders</a><a href="#how">How</a>
     <a class="btn" href="#cta">Upload</a>
@@ -244,19 +244,12 @@ footer b{color:#fff;font-weight:600}
   </div>
 </section>
 <footer><b>LUX MODS</b> · curated library + live catalog · © 2026 Lux Walls</footer>
-<div id="playSlide" role="button" aria-label="Play Minecraft in browser — open options">
-  <button id="playSlideClose" aria-label="Dismiss">×</button>
-  <div class="ps-head">
-    <span class="ps-dot"></span>
-    <div>
-      <div class="ps-title">Play MC in browser</div>
-      <div class="ps-sub">Official server + free guest mode</div>
-    </div>
-  </div>
-  <div class="ps-opts">
-    <a class="ps-main" href="play.html">Official Server ↗</a>
-    <a class="ps-alt" href="guest.html">Guest — free, no account</a>
-  </div>
+<button id="oreFab" aria-label="Play MC in browser"><canvas id="oreCanvas" width="8" height="8"></canvas></button>
+<div id="oreMenu">
+  <button id="oreClose" aria-label="Dismiss">×</button>
+  <div class="om-title">Play MC in browser</div>
+  <a class="om-main" href="play.html">Official Server ↗</a>
+  <a class="om-alt" href="guest.html">Guest — free, no account</a>
 </div>
 <div id="modNote" class="hide">
   <img id="noteImg" src="" alt="">
@@ -283,6 +276,76 @@ const state = { query:'', loader:'', cat:'all' };
 const $ = id => document.getElementById(id);
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ===== EMERALD ORE BUTTON (pixel art drawn on canvas - no image files) ===== */
+(function drawOre(){
+  const cv = $('oreCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const pat = [
+    'SSSSSESS',
+    'SSSEESSS',
+    'SSSSSSSS',
+    'SSEESSSS',
+    'SEESSSSE',
+    'SSSSSSES',
+    'SSEESSSS',
+    'SSSSEEES'
+  ];
+  const stones = ['#7d7d7d','#8a8a8a','#727272'];
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      if (pat[y][x] === 'E') {
+        ctx.fillStyle = '#17dd62';
+        ctx.fillRect(x, y, 1, 1);
+        if (x + 1 < 8 && pat[y][x+1] !== 'E') { ctx.fillStyle = '#0aa64a'; ctx.fillRect(x+.7, y+.7, .3, .3); }
+      } else {
+        ctx.fillStyle = stones[(x*3 + y*5) % 3];
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+})();
+const oreFab = $('oreFab'), oreMenu = $('oreMenu');
+let slideSfxPlayed = false;
+function slideSfx(){
+  try{
+    const ac = ensureAudio(); if(!ac || ac.state!=='running') return;
+    const t = ac.currentTime;
+    const src = ac.createBufferSource(); src.buffer = noiseBuffer(ac,false);
+    const f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
+    f.frequency.setValueAtTime(320, t);
+    f.frequency.exponentialRampToValueAtTime(2600, t+.3);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.14, t+.07);
+    g.gain.exponentialRampToValueAtTime(.0001, t+.36);
+    src.connect(f); f.connect(g); g.connect(ac.destination);
+    src.start(t); src.stop(t+.42);
+    slideSfxPlayed = true;
+  }catch(e){}
+}
+let oreDismissed = false;
+try{ oreDismissed = sessionStorage.getItem('oreDismissed') === '1'; }catch(e){}
+if (!oreDismissed) {
+  setTimeout(() => { oreFab.classList.add('in'); slideSfx(); }, 3400);
+}
+oreFab.addEventListener('click', () => {
+  oreMenu.classList.toggle('open');
+  sfxTick();
+});
+$('oreClose').addEventListener('click', e => {
+  e.stopPropagation();
+  oreMenu.classList.remove('open');
+  oreFab.classList.remove('in');
+  try{ sessionStorage.setItem('oreDismissed','1'); }catch(err){}
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#oreFab') && !e.target.closest('#oreMenu')) oreMenu.classList.remove('open');
+});
+document.addEventListener('pointerdown', function oreSfxOnFirstTap(){
+  if (slideSfxPlayed || !oreFab.classList.contains('in')) return;
+  const ac = ensureAudio();
+  if (ac) ac.resume().then(() => { if(!slideSfxPlayed) slideSfx(); }).catch(()=>{});
+}, { once:true });
 /* ===== AUDIO ENGINE (fully synthesized - no files, no copyright) ===== */
 let AC=null, ambGain=null, ambOn=false, ambBuilt=false, chirpT=null;
 function ensureAudio(){
@@ -401,46 +464,6 @@ async function sfxDownload(){
     o2.start(t); o2.stop(t+.65);
   }catch(e){}
 }
-/* ===== PLAY SLIDE (side card + synthesized slide whoosh SFX) ===== */
-const playSlide = $('playSlide');
-let slideSfxPlayed = false;
-function slideSfx(){
-  try{
-    const ac = ensureAudio(); if(!ac || ac.state!=='running') return;
-    const t = ac.currentTime;
-    const src = ac.createBufferSource(); src.buffer = noiseBuffer(ac,false);
-    const f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
-    f.frequency.setValueAtTime(320, t);
-    f.frequency.exponentialRampToValueAtTime(2600, t+.3);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(.14, t+.07);
-    g.gain.exponentialRampToValueAtTime(.0001, t+.36);
-    src.connect(f); f.connect(g); g.connect(ac.destination);
-    src.start(t); src.stop(t+.42);
-    slideSfxPlayed = true;
-  }catch(e){}
-}
-let slideDismissed = false;
-try{ slideDismissed = sessionStorage.getItem('playSlideDismissed') === '1'; }catch(e){}
-if (!slideDismissed) {
-  setTimeout(() => { playSlide.classList.add('in'); slideSfx(); }, 3400);
-}
-playSlide.addEventListener('click', e => {
-  if (e.target.closest('a')) return;
-  playSlide.classList.toggle('open');
-  sfxTick();
-});
-$('playSlideClose').addEventListener('click', e => {
-  e.stopPropagation();
-  playSlide.classList.remove('in','open');
-  try{ sessionStorage.setItem('playSlideDismissed','1'); }catch(err){}
-});
-document.addEventListener('pointerdown', function slideSfxOnFirstTap(){
-  if (slideSfxPlayed || !playSlide.classList.contains('in')) return;
-  const ac = ensureAudio();
-  if (ac) ac.resume().then(() => { if(!slideSfxPlayed) slideSfx(); }).catch(()=>{});
-}, { once:true });
 document.addEventListener('click', e => {
   if(e.target.closest('#soundBtn')) return;
   if(e.target.closest('.dl-btn')){ sfxDownload(); return; }
@@ -477,7 +500,7 @@ function renderLibrary(){
   }
   shown.forEach((m, i) => libGrid.insertAdjacentHTML('beforeend',
     '<div class="mod-card" style="transition-delay:' + Math.min(i*60,360) + 'ms">' +
-      '<span class="own-tag">Hosted by Lux</span>' +
+      '<span class="own-tag">Lux</span>' +
       '<div class="mod-top">' +
         '<img class="mod-icon" src="' + esc(m.icon) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
         '<div><div class="mod-name">' + esc(m.name) + '</div><div class="mod-by">by <b>' + esc(m.author) + '</b> · ' + esc(m.license) + '</div></div>' +
