@@ -19,7 +19,10 @@
   --danger:#ef4444;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;animation:pageIn .5s ease both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+body.fading{animation:pageOut .3s ease forwards}
+@keyframes pageOut{to{opacity:0}}
 a{color:var(--mc)}
 .back{position:fixed;top:18px;left:18px;z-index:50;color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--stroke);background:rgba(0,0,0,.35);backdrop-filter:blur(16px);transition:color .3s,border-color .3s}
 .back:hover{color:#fff;border-color:rgba(255,255,255,.3)}
@@ -81,6 +84,14 @@ footer a{color:var(--mc);text-decoration:none}
 </div>
 <footer><b>LUX MODS</b> · guest arcade · powered by <a href="https://www.luanti.org" target="_blank" rel="noopener">Luanti</a> (free &amp; open source)</footer>
 <script>
+/* ===== SMOOTH PAGE FADE (internal .html links fade out before navigating) ===== */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$=".html"]');
+  if (!a || a.target === '_blank') return;
+  e.preventDefault();
+  document.body.classList.add('fading');
+  setTimeout(() => { location.href = a.href; }, 300);
+});
 document.querySelectorAll('[data-copy]').forEach(btn => {
   btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) {}
