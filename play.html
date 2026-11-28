@@ -55,7 +55,7 @@ footer a{color:var(--mc);text-decoration:none}
   <p class="sub">The official Lux Mods Minecraft server. Java Edition, free, community-run — hosted on Aternos.</p>
 
   <div class="ip-box">
-    <span class="ip" id="ipText">Server coming soon</span>
+    <span class="ip" id="ipText">dsangersdev.aternos.me</span>
     <button id="copyBtn" type="button">Copy IP</button>
   </div>
 
@@ -79,33 +79,21 @@ footer a{color:var(--mc);text-decoration:none}
 </div>
 <footer><b>LUX MODS</b> · official community server · free hosting by <a href="https://aternos.org" target="_blank" rel="noopener">Aternos</a></footer>
 <script>
-/* ============================================================
-   Lux Server config — set these two values and you're done:
-   1. Create a free server at https://aternos.org (no card, ~2 min)
-   2. Put its address here, e.g. 'luxmods.aternos.me'
-   ============================================================ */
-const SERVER_IP = '';           // e.g. 'luxmods.aternos.me'
-const ATERNOS_PANEL = '';       // e.g. 'https://luxmods.aternos.org' (your panel link)
+/* Lux Server — dsangersdev.aternos.me (Aternos free hosting) */
+const SERVER_IP = 'dsangersdev.aternos.me';
+const ATERNOS_PANEL = 'https://aternos.org';
 
 const ipText = document.getElementById('ipText');
 const copyBtn = document.getElementById('copyBtn');
-if (SERVER_IP) {
-  ipText.textContent = SERVER_IP;
-  document.getElementById('wakeLink').href = ATERNOS_PANEL || 'https://aternos.org';
-  copyBtn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(SERVER_IP); } catch (e) {}
-    const old = copyBtn.textContent;
-    copyBtn.textContent = 'Copied ✓';
-    copyBtn.classList.add('copied');
-    setTimeout(() => { copyBtn.textContent = old; copyBtn.classList.remove('copied'); }, 1600);
-  });
-} else {
-  ipText.textContent = 'Server IP coming soon — being set up';
-  copyBtn.disabled = true;
-  copyBtn.style.opacity = '.5';
-  copyBtn.style.cursor = 'wait';
-  copyBtn.addEventListener('click', () => {});
-}
+ipText.textContent = SERVER_IP;
+document.getElementById('wakeLink').href = ATERNOS_PANEL;
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(SERVER_IP); } catch (e) {}
+  const old = copyBtn.textContent;
+  copyBtn.textContent = 'Copied ✓';
+  copyBtn.classList.add('copied');
+  setTimeout(() => { copyBtn.textContent = old; copyBtn.classList.remove('copied'); }, 1600);
+});
 </script>
 </body>
 </html>
