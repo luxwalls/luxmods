@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lux Mods — The Curated Mod Library</title>
+<meta name="description" content="Lux Mods — a curated Minecraft performance mod library by Lux Walls. 18 hand-picked mods, live Modrinth search, 100% free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --stroke:rgba(255,255,255,.12);
+  --txt:#f2f2f5; --dim:#9a9aa5;
+  --glow-l:0 0 18px rgba(255,255,255,.45),0 0 60px rgba(255,255,255,.25);
+  --glow-s:0 0 12px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.18);
+  --mc:#22c55e;
+  --mc-glow:0 0 16px rgba(34,197,94,.5),0 0 36px rgba(34,197,94,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:
+  radial-gradient(55% 40% at 50% 10%,rgba(34,197,94,.10),transparent 70%),
+  radial-gradient(45% 35% at 85% 85%,rgba(255,255,255,.05),transparent 70%),#000}
+.seq{width:min(92vw,900px);text-align:center}
+/* ——— phase 1 : logo ——— */
+.lux-word{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(34px,10vw,96px);color:#fff;letter-spacing:.1em;line-height:1.1;display:flex;flex-wrap:wrap;justify-content:center;text-shadow:var(--glow-l);user-select:none;cursor:pointer}
+.lux-word span{display:inline-block;opacity:0;transform:translateY(30px) scale(1.15);animation:letterIn .6s cubic-bezier(.2,.7,.3,1) forwards}
+.lux-word .g{color:var(--mc);text-shadow:var(--mc-glow)}
+@keyframes letterIn{to{opacity:1;transform:none}}
+/* ——— phase 2 : line + tagline ——— */
+.splash-line{width:min(380px,64vw);height:1px;background:#fff;margin:26px auto 0;box-shadow:var(--glow-s);transform:scaleX(0);transform-origin:50% 50%;animation:lineGrow .9s cubic-bezier(.6,0,.4,1) 2.2s forwards}
+@keyframes lineGrow{to{transform:scaleX(1)}}
+.tagline{margin-top:26px;font-size:clamp(14px,3vw,21px);letter-spacing:.26em;text-transform:uppercase;color:var(--txt);opacity:0;animation:fadeUp .9s ease 2.6s forwards}
+.tagline b{color:var(--mc);font-weight:800;text-shadow:var(--mc-glow)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:.92;transform:none}}
+/* ——— phase 3 : stat chips ——— */
+.stats{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.chip{display:flex;flex-direction:column;gap:4px;padding:14px 22px;background:rgba(12,13,17,.72);border:1px solid var(--stroke);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(16px);animation:fadeUp .8s ease forwards}
+.chip:nth-child(1){animation-delay:3.4s}
+.chip:nth-child(2){animation-delay:3.7s}
+.chip:nth-child(3){animation-delay:4s}
+.chip .n{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(20px,4vw,30px);color:#fff;text-shadow:var(--glow-s)}
+.chip .l{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:600}
+/* ——— phase 4 : mod marquee ——— */
+.marquee{margin-top:38px;overflow:hidden;opacity:0;animation:fadeUp .8s ease 4.4s forwards;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:inline-flex;gap:34px;white-space:nowrap;animation:scroll 26s linear infinite;padding-right:34px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-track .m{font-size:clamp(12px,2.4vw,16px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.marquee-track .m i{font-style:normal;color:var(--mc)}
+/* ——— phase 5 : CTA ——— */
+.cta{margin-top:44px;opacity:0;transform:translateY(16px);animation:fadeUp .9s ease 5s forwards}
+.cta a{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(13px,2.6vw,16px);letter-spacing:.14em;text-transform:uppercase;color:#030904;background:var(--mc);padding:16px 34px;border-radius:14px;text-decoration:none;box-shadow:var(--mc-glow);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
+.cta a:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 26px rgba(34,197,94,.75),0 0 60px rgba(34,197,94,.4)}
+.cta .arr{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+/* ——— footer + replay ——— */
+.foot{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:0;animation:fadeUp 1s ease 5.6s forwards}
+#replay{position:fixed;top:16px;right:16px;z-index:50;background:rgba(12,13,17,.72);border:1px solid var(--stroke);border-radius:10px;color:var(--dim);font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;animation:fadeUp 1s ease 6.2s forwards}
+#replay:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+/* ——— creeper easter egg ——— */
+#boom{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none;opacity:0}
+#boom .t{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(48px,16vw,160px);color:var(--mc);text-shadow:var(--mc-glow),0 0 90px rgba(34,197,94,.6)}
+#boom.go{animation:boomPop 1.2s ease forwards}
+@keyframes boomPop{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.05)}25%{transform:translateX(-8px)}35%{transform:translateX(8px)}45%{transform:translateX(-6px)}55%{transform:translateX(6px)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
+.shake{animation:shk .5s ease}
+@keyframes shk{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion: reduce){
+  .lux-word span,.splash-line,.tagline,.chip,.marquee,.cta,.foot,#replay{animation-duration:.01s !important;animation-delay:0s !important}
+  .marquee-track,.cta .arr{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="seq" id="seq">
+    <div class="lux-word" id="logo" title="psst — click me three times"></div>
+    <div class="splash-line"></div>
+    <p class="tagline">A curated library. <b>Built for performance.</b></p>
+    <div class="stats">
+      <div class="chip"><span class="n">18</span><span class="l">Hand-picked mods</span></div>
+      <div class="chip"><span class="n">100k+</span><span class="l">Live Modrinth search</span></div>
+      <div class="chip"><span class="n">100%</span><span class="l">Free &amp; open licenses</span></div>
+    </div>
+    <div class="marquee"><div class="marquee-track" id="track"></div></div>
+    <div class="cta"><a href="https://luxwalls.github.io/luxmods/" target="_blank" rel="noopener">Enter the library <span class="arr">→</span></a></div>
+  </div>
+</div>
+<button id="replay" aria-label="Replay ad">↺ Replay</button>
+<div class="foot">Lux Mods — curated by Lux Walls · luxwalls.github.io/luxmods</div>
+<div id="boom"><span class="t">BOOM!</span></div>
+
+<script>
+(function(){
+  // ——— phase 1: build logo letter by letter ———
+  var word = "LUX_MODS", logo = document.getElementById("logo");
+  "LUX".split("").forEach(function(c){ add(c,false); });
+  add("_",true);
+  "MODS".split("").forEach(function(c){ add(c,false); });
+  function add(ch,green){
+    var s = document.createElement("span");
+    s.textContent = ch;
+    if(green) s.className = "g";
+    s.style.animationDelay = (0.25 + (logo.children.length*0.09)) + "s";
+    logo.appendChild(s);
+  }
+  // ——— phase 4: mod marquee (doubled for seamless loop) ———
+  var mods = ["Lithium","Krypton","FerriteCore","ModernFix","Iris","Dynamic FPS","ImmediatelyFast","C2ME","VMP","BadOptimizations","More Culling","Enhanced Block Entities","Memory Leak Fix","Debugify","AsyncParticles","Chunky","Packet Fixer","ScalableLux"];
+  var track = document.getElementById("track");
+  function fill(){
+    mods.forEach(function(m,i){
+      var el = document.createElement("span");
+      el.className = "m";
+      el.innerHTML = (i?"<i>·</i> ":"") + m.replace(/&/g,"&amp;");
+      track.appendChild(el);
+    });
+  }
+  fill(); fill();
+  // ——— creeper easter egg: triple-click the logo ———
+  var clicks = 0, t = null;
+  logo.addEventListener("click", function(){
+    clicks++;
+    clearTimeout(t);
+    t = setTimeout(function(){ clicks = 0; }, 700);
+    if(clicks >= 3){
+      clicks = 0;
+      var boom = document.getElementById("boom");
+      boom.classList.remove("go"); void boom.offsetWidth; boom.classList.add("go");
+      var seq = document.getElementById("seq");
+      seq.classList.remove("shake"); void seq.offsetWidth; seq.classList.add("shake");
+    }
+  });
+  // ——— replay ———
+  document.getElementById("replay").addEventListener("click", function(){
+    var b = document.body;
+    var clone = document.getElementById("seq").cloneNode(true);
+    b.appendChild(clone);
+    document.getElementById("seq").remove();
+    clone.id = "seq";
+    // rebind logo (new node)
+    window.location.reload();
+  });
+})();
+</script>
+</body>
+</html>
