@@ -14,6 +14,7 @@
   --txt:#f2f2f5; --dim:#9a9aa5;
   --glow-s:0 0 12px rgba(255,255,255,.35),0 0 32px rgba(255,255,255,.18);
   --glow-l:0 0 18px rgba(255,255,255,.45),0 0 60px rgba(255,255,255,.25);
+  --splash-glow:0 0 14px rgba(255,255,255,.5),0 0 40px rgba(255,255,255,.28);
   --mc:#22c55e; --mc-dark:#052e16;
   --mc-glow:0 0 16px rgba(34,197,94,.5),0 0 50px rgba(34,197,94,.25);
   --danger:#ef4444;
@@ -24,17 +25,17 @@ body{background:var(--bg);color:var(--txt);min-height:100dvh;font-family:'Plus J
 body.fading{animation:pageOut .3s ease forwards}
 @keyframes pageOut{to{opacity:0}}
 a{color:var(--mc)}
-#splash{position:fixed;inset:0;z-index:400;background:#000;display:grid;place-items:center;transition:opacity .9s ease;animation:splashAutoGone .9s ease 3.2s forwards}
+#splash{position:fixed;inset:0;z-index:400;background:#000;display:grid;place-items:center;transition:opacity .9s ease;contain:paint;animation:splashAutoGone .9s ease 3.2s forwards}
 #splash.gone{opacity:0;pointer-events:none}
 @keyframes splashAutoGone{to{opacity:0;visibility:hidden;pointer-events:none}}
 .splash-inner{text-align:center;padding:24px;max-width:92vw}
-.lux-word{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(30px,8.5vw,78px);color:#fff;letter-spacing:.1em;line-height:1.18;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;text-shadow:var(--glow-l)}
+.lux-word{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(30px,8.5vw,78px);color:#fff;letter-spacing:.1em;line-height:1.18;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;text-shadow:var(--splash-glow)}
 .lux-word .wrd{display:inline-flex;white-space:nowrap}
 .lux-word span{display:inline-block;opacity:0;transform:translateY(26px);will-change:transform,opacity;animation:letterIn .55s cubic-bezier(.2,.7,.3,1) forwards}
 .lux-word .sp{width:.45em}
 @keyframes letterIn{to{opacity:1;transform:none}}
-.splash-line{width:0;height:1px;background:#fff;margin:24px auto 0;box-shadow:var(--glow-s);animation:lineGrow .9s cubic-bezier(.6,0,.4,1) .5s forwards}
-@keyframes lineGrow{to{width:min(380px,64vw)}}
+.splash-line{width:min(380px,64vw);height:1px;background:#fff;margin:24px auto 0;box-shadow:var(--glow-s);transform:scaleX(0);transform-origin:50% 50%;will-change:transform;animation:lineGrow .9s cubic-bezier(.6,0,.4,1) .5s forwards}
+@keyframes lineGrow{to{transform:scaleX(1)}}
 .splash-credit{margin-top:24px;font-size:clamp(11px,2.4vw,15px);letter-spacing:.32em;color:#f2f2f5;opacity:0;text-transform:lowercase;animation:creditIn .8s ease .9s forwards}
 @keyframes creditIn{to{opacity:.8}}
 .splash-founder{margin-top:12px;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(9px,2vw,12px);letter-spacing:.3em;color:var(--mc);text-transform:lowercase;opacity:0;animation:creditIn .8s ease 1.25s forwards;text-shadow:var(--mc-glow)}
