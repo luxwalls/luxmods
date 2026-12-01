@@ -70,6 +70,35 @@ h1 em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
 footer{border-top:1px solid var(--stroke);padding:30px 20px;text-align:center;font-size:12px;color:var(--dim)}
 footer b{color:#fff;font-weight:600}
 footer a{color:var(--mc);text-decoration:none}
+/* ===== OS PICKER MODAL ===== */
+#osModal{position:fixed;inset:0;z-index:360;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78)}
+#osModal.open{display:flex}
+.os-box{width:100%;max-width:480px;background:var(--glass-solid);border:1px solid rgba(34,197,94,.4);border-radius:22px;padding:28px 24px;box-shadow:var(--mc-glow),0 30px 90px rgba(0,0,0,.8);position:relative;animation:osIn .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes osIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.os-box h3{font-family:'Cinzel',serif;font-weight:900;font-size:20px;letter-spacing:.1em;color:#fff;text-shadow:var(--glow-s);text-align:center}
+.os-box .os-sub{margin-top:8px;text-align:center;font-size:12px;color:var(--dim)}
+.os-sub b{color:var(--mc)}
+.os-close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer;line-height:1;padding:4px}
+.os-close:hover{color:#fff}
+.os-list{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.os-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.35);border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--txt);font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.3,1),border-color .25s,box-shadow .25s}
+.os-btn:hover{transform:translateY(-2px);border-color:rgba(34,197,94,.7);box-shadow:var(--mc-glow)}
+.os-btn .ico{font-size:24px;flex:none}
+.os-btn .tt{font-weight:800;font-size:15px;color:#fff}
+.os-btn .ss{font-size:11.5px;color:var(--dim);margin-top:2px}
+.os-btn .yours{margin-left:auto;flex:none;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#030904;background:var(--mc);border-radius:999px;padding:4px 10px;box-shadow:var(--mc-glow)}
+.file-list{margin-top:18px;display:none;flex-direction:column;gap:8px}
+.file-list.show{display:flex}
+.file-head{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center}
+.dl-btn{display:flex;align-items:center;gap:10px;text-decoration:none;background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.4);border-radius:12px;padding:12px 16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.dl-btn:hover{transform:translateY(-1px);border-color:rgba(34,197,94,.75);box-shadow:var(--mc-glow)}
+.dl-btn .fn{font-size:12.5px;font-weight:800;color:var(--mc);word-break:break-all}
+.dl-btn .sz{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;color:var(--dim);white-space:nowrap}
+.os-back{display:none;margin-top:16px;width:100%;background:none;border:none;color:var(--dim);font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:8px}
+.os-back:hover{color:#fff}
+.os-back.show{display:block}
+.os-status{margin-top:12px;text-align:center;font-size:11px;color:var(--dim)}
+.os-status.error{color:var(--danger)}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -88,10 +117,10 @@ footer a{color:var(--mc);text-decoration:none}
   <p class="sub">The launcher we recommend for playing Minecraft free — no Microsoft login, no waiting, no strings. Built on Prism Launcher and kept alive by the PollyMC-Continued team, 100% open source under GPL-3.0.</p>
 
   <div class="get-row">
-    <a class="btn" href="https://github.com/PollyMC-Continued/launcher/releases" target="_blank" rel="noopener">Get Launcher ↓</a>
+    <button class="btn" id="getBtn" type="button">Get Launcher ↓</button>
     <a class="btn alt" href="https://github.com/PollyMC-Continued/launcher" target="_blank" rel="noopener">Source Code ↗</a>
   </div>
-  <p class="os-note">Windows · Linux · macOS — pick your installer on the releases page</p>
+  <p class="os-note" id="osNote">Windows · Linux · macOS — choose your OS, download starts instantly</p>
 
   <div class="features">
     <div class="sec-head">
@@ -116,6 +145,42 @@ footer a{color:var(--mc);text-decoration:none}
   </div>
 </div>
 <footer><b>LUX MODS</b> · launcher recommendations · powered by the open-source community · © 2026 Lux Walls</footer>
+
+<!-- ===== OS PICKER MODAL ===== -->
+<div id="osModal" role="dialog" aria-modal="true" aria-label="Choose your operating system">
+  <div class="os-box">
+    <button class="os-close" id="osClose" type="button" aria-label="Close">×</button>
+    <div id="osPickView">
+      <h3>CHOOSE YOUR OS</h3>
+      <p class="os-sub">Downloads pull live from the <b>latest</b> PollyMC-Continued release</p>
+      <div class="os-list">
+        <button class="os-btn" type="button" data-os="windows">
+          <span class="ico">🪟</span>
+          <span><span class="tt">Windows</span><br><span class="ss">Setup installer or portable zip</span></span>
+          <span class="yours" hidden data-yours="windows">Your OS</span>
+        </button>
+        <button class="os-btn" type="button" data-os="macos">
+          <span class="ico">🍎</span>
+          <span><span class="tt">macOS</span><br><span class="ss">Apple Silicon .dmg installer</span></span>
+          <span class="yours" hidden data-yours="macos">Your OS</span>
+        </button>
+        <button class="os-btn" type="button" data-os="linux">
+          <span class="ico">🐧</span>
+          <span><span class="tt">Linux</span><br><span class="ss">AppImage · .deb · Arch · tar.gz</span></span>
+          <span class="yours" hidden data-yours="linux">Your OS</span>
+        </button>
+      </div>
+    </div>
+    <div id="osFilesView" hidden>
+      <h3 id="osFilesTitle">WINDOWS</h3>
+      <p class="os-sub" id="osFilesSub">Pick a file — download starts instantly</p>
+      <div class="file-list" id="fileList"></div>
+      <button class="os-back show" id="osBack" type="button">&larr; Back to OS choice</button>
+    </div>
+    <p class="os-status" id="osStatus"></p>
+  </div>
+</div>
+
 <script>
 /* ===== INTRO SPLASH (GPU-smooth: letters, scaleX line, light splash glow) ===== */
 const splashWord = document.getElementById('splashWord');
@@ -138,6 +203,113 @@ document.addEventListener('click', e => {
   document.body.classList.add('fading');
   setTimeout(() => { location.href = a.href; }, 300);
 });
+/* ===== OS PICKER + LIVE RELEASE DOWNLOADS ===== */
+const RELEASES_API = 'https://api.github.com/repos/PollyMC-Continued/launcher/releases/latest';
+const RELEASES_PAGE = 'https://github.com/PollyMC-Continued/launcher/releases';
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtSize = b => b >= 1e9 ? (b/1e9).toFixed(1)+' GB' : b >= 1e6 ? (b/1e6).toFixed(1)+' MB' : Math.round(b/1e3)+' KB';
+const modal = document.getElementById('osModal');
+const pickView = document.getElementById('osPickView');
+const filesView = document.getElementById('osFilesView');
+const fileList = document.getElementById('fileList');
+const osStatus = document.getElementById('osStatus');
+let release = null, fetched = false;
+
+/* detect visitor OS */
+function detectOS(){
+  const ua = navigator.userAgent || '';
+  if (/Windows/i.test(ua)) return 'windows';
+  if (/Macintosh|Mac OS X|MacIntel/i.test(ua) && !/iPhone|iPad/i.test(ua)) return 'macos';
+  if (/Linux|X11|Android/i.test(ua) && !/Android/i.test(navigator.platform || '')) return /Android/i.test(ua) ? null : 'linux';
+  return null;
+}
+const yourOS = detectOS();
+if (yourOS) {
+  const tag = document.querySelector('[data-yours="' + yourOS + '"]');
+  if (tag) tag.hidden = false;
+}
+
+/* match release assets per OS */
+const OS_RULES = {
+  windows: [
+    { test: n => /Windows-Setup\.exe$/i.test(n), label: 'Installer — recommended' },
+    { test: n => /Windows-portable\.zip$/i.test(n), label: 'Portable zip — no install needed' }
+  ],
+  macos: [
+    { test: n => /macOS-arm64\.dmg$/i.test(n), label: 'Installer (.dmg) — recommended' },
+    { test: n => /macOS-arm64\.zip$/i.test(n), label: 'Zip version' }
+  ],
+  linux: [
+    { test: n => /x86_64\.AppImage$/i.test(n), label: 'AppImage — works on most distros' },
+    { test: n => /Linux-x86_64\.deb$/i.test(n), label: '.deb — Ubuntu / Debian / Mint' },
+    { test: n => /pkg\.tar\.zst$/i.test(n), label: 'pacman — Arch / Manjaro' },
+    { test: n => /Linux-x86_64\.tar\.gz$/i.test(n), label: 'tar.gz — any distro' }
+  ]
+};
+const OS_NAMES = { windows: 'WINDOWS', macos: 'MACOS', linux: 'LINUX' };
+
+async function loadRelease(){
+  if (fetched) return release;
+  osStatus.textContent = 'Fetching latest release…';
+  osStatus.classList.remove('error');
+  try {
+    const res = await fetch(RELEASES_API, { headers: { 'Accept': 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    release = await res.json();
+    fetched = true;
+    osStatus.textContent = 'Latest version: ' + (release.tag_name || '') + ' · ' + new Date(release.published_at).toLocaleDateString();
+    return release;
+  } catch (e) {
+    release = null;
+    osStatus.textContent = 'Could not reach GitHub — use the full releases page instead.';
+    osStatus.classList.add('error');
+    return null;
+  }
+}
+
+function openModal(){
+  modal.classList.add('open');
+  pickView.hidden = false;
+  filesView.hidden = true;
+  loadRelease();
+}
+function closeModal(){ modal.classList.remove('open'); }
+document.getElementById('getBtn').addEventListener('click', openModal);
+document.getElementById('osClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+async function chooseOS(os){
+  const rel = await loadRelease();
+  document.getElementById('osFilesTitle').textContent = OS_NAMES[os];
+  fileList.innerHTML = '';
+  if (!rel || !rel.assets || !rel.assets.length) {
+    fileList.innerHTML = '<a class="dl-btn" href="' + RELEASES_PAGE + '" target="_blank" rel="noopener"><span class="fn">Open the full releases page ↗</span></a>';
+    document.getElementById('osFilesSub').textContent = 'GitHub could not be reached — manual download';
+  } else {
+    const assets = rel.assets.filter(a => OS_RULES[os].some(r => r.test(a.name)));
+    document.getElementById('osFilesSub').textContent = 'Latest version ' + (rel.tag_name || '') + ' — pick a file, download starts';
+    if (!assets.length) {
+      fileList.innerHTML = '<a class="dl-btn" href="' + RELEASES_PAGE + '" target="_blank" rel="noopener"><span class="fn">Open the full releases page ↗</span></a>';
+    } else {
+      assets.forEach(a => {
+        const rule = OS_RULES[os].find(r => r.test(a.name));
+        fileList.insertAdjacentHTML('beforeend',
+          '<a class="dl-btn" href="' + esc(a.browser_download_url) + '" target="_blank" rel="noopener">' +
+            '<span class="fn">↓ ' + rule.label + '</span>' +
+            '<span class="sz">' + fmtSize(a.size) + '</span>' +
+          '</a>');
+      });
+    }
+  }
+  pickView.hidden = true;
+  filesView.hidden = false;
+}
+document.querySelectorAll('.os-btn').forEach(b => b.addEventListener('click', () => chooseOS(b.dataset.os)));
+document.getElementById('osBack').addEventListener('click', () => { pickView.hidden = false; filesView.hidden = true; });
+
+/* pre-warm the release fetch quietly so the modal opens instantly */
+setTimeout(loadRelease, 1500);
 </script>
 </body>
 </html>
