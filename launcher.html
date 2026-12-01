@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lux Launcher — Free Minecraft Launcher | Lux Mods</title>
-<meta name="description" content="Lux Launcher: the launcher we recommend for playing Minecraft free — offline accounts, skin browser, bot manager, auto-updates. Open source (GPL-3.0), powered by PollyMC-Continued.">
+<title>PollyMC — Free Minecraft Launcher | Lux Mods</title>
+<meta name="description" content="PollyMC-Continued: the free, open-source Minecraft launcher recommended by Lux Mods — offline accounts, skin browser, bot manager, auto-updates. GPL-3.0.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
@@ -42,9 +42,12 @@ a{color:var(--mc)}
 .back{position:fixed;top:18px;left:18px;z-index:50;color:var(--dim);text-decoration:none;font-weight:600;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--stroke);background:rgba(0,0,0,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:color .3s,border-color .3s}
 .back:hover{color:#fff;border-color:rgba(255,255,255,.3)}
 .wrap{max-width:820px;margin:0 auto;padding:110px 22px 80px}
-h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(34px,7vw,64px);letter-spacing:.08em;color:#fff;text-shadow:var(--glow-l);text-align:center}
+.rec-badge{margin:0 auto;width:fit-content;display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mc);border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08);border-radius:999px;padding:6px 14px}
+.rec-badge i{width:6px;height:6px;border-radius:50%;background:var(--mc);box-shadow:var(--mc-glow);animation:pulse 1.6s infinite;flex:none}
+h1{margin-top:18px;font-family:'Cinzel',serif;font-weight:900;font-size:clamp(34px,7vw,64px);letter-spacing:.08em;color:#fff;text-shadow:var(--glow-l);text-align:center}
 h1 em{font-style:normal;color:var(--mc);text-shadow:var(--mc-glow)}
 .sub{margin-top:14px;color:var(--dim);font-size:clamp(14px,2.4vw,17px);text-align:center;line-height:1.6;max-width:620px;margin-left:auto;margin-right:auto}
+.sub b{color:#fff}
 .get-row{margin:36px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#030904;background:var(--mc);border:none;border-radius:12px;cursor:pointer;padding:14px 26px;text-decoration:none;box-shadow:var(--mc-glow);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(34,197,94,.65),0 0 48px rgba(34,197,94,.3)}
@@ -109,15 +112,16 @@ footer a{color:var(--mc);text-decoration:none}
   <div class="lux-word" id="splashWord"></div>
   <div class="splash-line"></div>
   <div class="splash-credit">free · open source · no account</div>
-  <div class="splash-founder">founder · farzan</div>
+  <div class="splash-founder">recommended by lux mods · founder · farzan</div>
 </div></div>
 <a class="back" href="index.html">&larr; Lux Mods</a>
 <div class="wrap">
-  <h1>LUX <em>LAUNCHER</em></h1>
-  <p class="sub">The launcher we recommend for playing Minecraft free — no Microsoft login, no waiting, no strings. Built on Prism Launcher and kept alive by the PollyMC-Continued team, 100% open source under GPL-3.0.</p>
+  <div class="rec-badge"><i></i>Recommended by Lux Mods</div>
+  <h1>POLLY<em>MC</em></h1>
+  <p class="sub"><b>PollyMC-Continued</b> — the free, open-source Minecraft launcher, built and maintained by the PollyMC-Continued team. We didn't make it; we use it, we trust it, and we recommend it.</p>
 
   <div class="get-row">
-    <button class="btn" id="getBtn" type="button">Get Launcher ↓</button>
+    <button class="btn" id="getBtn" type="button">Get PollyMC ↓</button>
     <a class="btn alt" href="https://github.com/PollyMC-Continued/launcher" target="_blank" rel="noopener">Source Code ↗</a>
   </div>
   <p class="os-note" id="osNote">Windows · Linux · macOS — choose your OS, download starts instantly</p>
@@ -125,7 +129,7 @@ footer a{color:var(--mc);text-decoration:none}
   <div class="features">
     <div class="sec-head">
       <h2>SALIENT FEATURES</h2>
-      <p>Why this is the launcher Lux Mods stands behind.</p>
+      <p>Why Lux Mods stands behind this launcher.</p>
     </div>
     <div class="feat-grid">
       <div class="feat"><div class="ico">🆓</div><h3>Offline accounts</h3><p>Unlock the whole game with a local offline account — no Microsoft login, no purchase, no strings attached.</p></div>
@@ -141,7 +145,7 @@ footer a{color:var(--mc);text-decoration:none}
   </div>
 
   <div class="legal">
-    <b>The fine print:</b> Lux Mods does not build, own, or modify this launcher — we recommend and link to the open-source <b>PollyMC-Continued</b> project, which is not affiliated with Prism Launcher, Mojang, or Microsoft. The launcher and its offline-account features exist to play without buying Minecraft first; if you enjoy the game, support the developers by buying it. Minecraft is a trademark of Mojang / Microsoft — Lux Mods claims no affiliation and hosts no Mojang assets. Source code: <a href="https://github.com/PollyMC-Continued/launcher" target="_blank" rel="noopener">PollyMC-Continued on GitHub</a> (GPL-3.0).
+    <b>The fine print:</b> This launcher is <b>PollyMC-Continued</b>, built and maintained by its own open-source team — not by Lux Mods. We recommend it and link to their official downloads; we never build, host, or modify it. Not affiliated with Prism Launcher, Mojang, or Microsoft. The launcher and its offline-account features exist to play without buying Minecraft first; if you enjoy the game, support the developers by buying it. Minecraft is a trademark of Mojang / Microsoft — Lux Mods claims no affiliation and hosts no Mojang assets. Source code: <a href="https://github.com/PollyMC-Continued/launcher" target="_blank" rel="noopener">PollyMC-Continued on GitHub</a> (GPL-3.0).
   </div>
 </div>
 <footer><b>LUX MODS</b> · launcher recommendations · powered by the open-source community · © 2026 Lux Walls</footer>
@@ -184,7 +188,7 @@ footer a{color:var(--mc);text-decoration:none}
 <script>
 /* ===== INTRO SPLASH (GPU-smooth: letters, scaleX line, light splash glow) ===== */
 const splashWord = document.getElementById('splashWord');
-'LUX LAUNCHER'.split(' ').forEach((w, wi) => {
+'POLLY MC'.split(' ').forEach((w, wi) => {
   const wrd = document.createElement('span'); wrd.className = 'wrd';
   [...w].forEach((ch, i) => {
     const s = document.createElement('span'); s.textContent = ch;
